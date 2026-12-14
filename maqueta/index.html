@@ -511,6 +511,94 @@ img{max-width:100%}
     #fDatos dd { font-size: 12.5px; margin: 0; padding: 5px 0; border-top: 1px solid var(--linea); }
     #pov .pieHud { display: none; }
   }
+
+  /* ---------- Reto TPL: ruta de los balones y premio ---------- */
+  button.reto { background: #0E1C33; border-color: #0E1C33; color: #fff; }
+  button.reto b { color: #F0792B; margin-right: 4px; }
+  #rutaChip {
+    position: absolute; left: max(16px, env(safe-area-inset-left, 0px));
+    top: calc(var(--cab, 80px) + 84px); padding: 8px 13px 9px; max-width: 260px;
+  }
+  #rutaChip .k { display: block; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--acento); font-weight: 600; }
+  #rutaChip b { font-family: var(--f-display); font-weight: 800; font-size: 15px; }
+  #rutaPuntos { display: inline-flex; gap: 5px; margin-left: 8px; vertical-align: 2px; }
+  #rutaPuntos i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--acento); }
+  #rutaPuntos i.si { background: var(--acento); }
+  #rutaEstado { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.35; color: var(--tinta-suave); }
+  #rutaCarta {
+    position: fixed; z-index: 6; left: 50%; transform: translateX(-50%);
+    top: calc(var(--cab, 80px) + 4px); width: min(420px, calc(100vw - 32px));
+    padding: 13px 16px 13px; animation: carta .45s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  @keyframes carta { from { transform: translateX(-50%) translateY(-14px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #rutaCarta { animation: none; } }
+  #rutaCarta .k { display: block; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--acento); font-weight: 600; padding-right: 26px; }
+  #rutaCartaTit { display: block; margin: 2px 0 4px; font-family: var(--f-display); font-weight: 800;
+    font-size: 16px; letter-spacing: -.01em; padding-right: 26px; }
+  #rutaCartaTxt { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--tinta-suave); }
+  #rutaCartaCerrar, #rutaCerrar, #pCerrar {
+    position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; padding: 0;
+    border-radius: 50%; box-shadow: none; background: var(--chip); border-color: transparent;
+    font-size: 15px; line-height: 1;
+  }
+  #rutaIntro, #premio {
+    position: fixed; inset: 0; z-index: 9; display: grid; place-items: center;
+    background: rgba(8, 14, 28, .6);
+    padding: 20px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px));
+  }
+  #rutaIntro .panel, #premio .panel { position: relative; width: min(520px, 100%);
+    max-height: min(92vh, 860px); overflow-y: auto; padding: 18px 20px 16px; }
+  #premio .panel { width: min(600px, 100%); }
+  .kick { font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--acento); font-weight: 600; }
+  #rutaIntro h2, #premio h2 { margin: 3px 0 10px; font-family: var(--f-display); font-weight: 800;
+    font-size: 22px; letter-spacing: -.015em; padding-right: 34px; text-wrap: balance; }
+  #rutaIntro ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; counter-reset: paso; }
+  #rutaIntro li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+    font-size: 13px; line-height: 1.45; color: var(--tinta-suave); counter-increment: paso; }
+  #rutaIntro li::before { content: counter(paso); display: grid; place-items: center; width: 28px; height: 28px;
+    border-radius: 50%; background: var(--acento); color: #fff; font-family: var(--f-display); font-weight: 800; }
+  #rutaIntro li b { color: var(--tinta); }
+  .tramos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }
+  .tramos span { background: var(--chip); border-radius: 10px; padding: 7px 8px; text-align: center;
+    font-size: 11px; color: var(--tinta-suave); }
+  .tramos b { display: block; font-family: var(--f-display); font-size: 18px; color: var(--acento); }
+  #rutaIntroEstado { margin: 12px 0 0; font-size: 12.5px; font-weight: 600; color: var(--tinta); }
+  .nota { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: var(--tinta-suave); }
+  .botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .botones button { box-shadow: none; }
+  .botones .prim { background: var(--acento); border-color: var(--acento); color: #fff; }
+  #pDatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  #pDatos div { background: var(--chip); border-radius: 10px; padding: 8px 10px 7px; min-width: 0; }
+  #pDatos .k { display: block; font-family: var(--f-mono); font-size: 9px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--tinta-suave); }
+  #pDatos .v { display: block; font-family: var(--f-display); font-weight: 800; font-size: 21px;
+    font-variant-numeric: tabular-nums; line-height: 1.15; }
+  #pDatos .v small { font-family: var(--f-texto); font-weight: 500; font-size: 11px; color: var(--tinta-suave); margin-left: 2px; }
+  #premio h3 { margin: 14px 0 6px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--tinta-suave); font-weight: 600; }
+  .mapaFila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  #pMapa { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; }
+  .leyMapa { display: flex; gap: 12px; margin-top: 6px; font-size: 11px; color: var(--tinta-suave); }
+  .leyMapa i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .pCodigo { border-radius: 12px; padding: 12px 14px; background: #0E1C33; color: #fff;
+    border: 2px dashed #F0792B; min-width: 0; }
+  .pCodigo.bloq { border-color: rgba(255, 255, 255, .25); }
+  #pCodTit { display: block; font-size: 12px; line-height: 1.35; color: #D5DEEC; }
+  #pCod { display: block; margin: 6px 0 4px; font-family: var(--f-mono); font-weight: 600; font-size: 30px;
+    letter-spacing: .08em; color: #F0792B; user-select: all; overflow-wrap: anywhere; }
+  .pCodigo.bloq #pCod { color: rgba(255, 255, 255, .4); }
+  #pCodTxt { margin: 0; font-size: 11.5px; line-height: 1.4; color: #D5DEEC; }
+  #pCopiar { margin-top: 9px; background: #F0792B; border-color: #F0792B; color: #fff; box-shadow: none; }
+  .patroc { margin: 12px 0 0; font-size: 11px; line-height: 1.45; color: var(--tinta-suave); }
+  .patroc b { color: var(--tinta); }
+  @media (max-width: 560px) {
+    #pDatos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mapaFila { grid-template-columns: 1fr; }
+    #rutaChip { top: calc(var(--cab, 80px) + 78px); max-width: calc(100vw - 180px); }
+  }
 </style>
 
 <div id="escena"><canvas id="lienzo" aria-label="Maqueta 3D de Tres Pistas Lab"></canvas></div>
@@ -564,6 +652,11 @@ img{max-width:100%}
     <b id="pieZona" aria-live="polite"></b>
     <i id="pieTanteo" hidden></i>
   </div>
+  <div id="rutaChip" class="caja" hidden>
+    <span class="k">Ruta TPL</span>
+    <b id="rutaNum">0/3</b><span id="rutaPuntos" aria-hidden="true"></span>
+    <span id="rutaEstado"></span>
+  </div>
   <canvas id="mini" width="8" height="8" aria-hidden="true"></canvas>
   <div id="aviso" role="status" aria-live="polite" hidden></div>
   <div id="joy" aria-hidden="true"><i></i></div>
@@ -582,6 +675,13 @@ img{max-width:100%}
   <p>Seguimiento automático: las cámaras sacan estos datos del vídeo, sin sensores ni
     chalecos. El rastro naranja es su recorrido.</p>
   <button id="jugInforme" type="button">Ver su informe</button>
+</aside>
+
+<aside id="rutaCarta" class="caja" role="status" aria-live="polite" hidden>
+  <button id="rutaCartaCerrar" type="button" aria-label="Cerrar">×</button>
+  <span class="k" id="rutaCartaZona"></span>
+  <b id="rutaCartaTit"></b>
+  <p id="rutaCartaTxt"></p>
 </aside>
 
 <aside id="ficha" class="caja" hidden>
@@ -630,6 +730,7 @@ img{max-width:100%}
     <button id="pieSalir" type="button">‹ Volver a la maqueta</button>
     <span class="rot">Ir a</span>
     <div id="pieLugares"></div>
+    <button id="bRutaPie" type="button" class="reto" title="Encuentra los 3 balones escondidos"><b>★</b>Ruta TPL</button>
     <button id="bReto" type="button" title="Cuántas canastas y goles metes en un minuto">Reto de 60 s</button>
     <button id="bSon" type="button" class="on" aria-pressed="true">Sonido</button>
     <span class="pista">W A S D para andar · ratón para mirar · clic o espacio para lanzar ·
@@ -638,6 +739,7 @@ img{max-width:100%}
   <div class="fila" id="vistas"></div>
   <div class="fila" id="filaOps">
     <button id="bPres" type="button" aria-pressed="false" class="destacado" title="Recorrido de un minuto y medio con voz, para presentar el proyecto">▶ Presentación</button>
+    <button id="bRutaTPL" type="button" class="reto" title="Encuentra 3 balones, supera el reto de 60 s y consigue un código de descuento"><b>★</b>Reto TPL</button>
     <button id="bRuta" type="button" aria-pressed="false">Recorrido</button>
     <button id="bPie" type="button" aria-pressed="false" title="Recorre la instalación en primera persona (tecla V)">A pie</button>
     <button id="bEtq" type="button" aria-pressed="false">Fichas</button>
@@ -672,6 +774,61 @@ img{max-width:100%}
   </div>
 </div>
 
+<div id="rutaIntro" role="dialog" aria-modal="true" aria-labelledby="riTit" hidden>
+  <div class="panel caja">
+    <button id="rutaCerrar" type="button" aria-label="Cerrar">×</button>
+    <span class="kick">Reto TPL · consigue tu descuento</span>
+    <h2 id="riTit">Encuentra los 3 balones y supera el reto</h2>
+    <ol>
+      <li><span><b>Busca los balones.</b> Hay uno de balonmano, uno de fútbol sala y uno de baloncesto
+        escondidos por la instalación. Los marcan las columnas de luz naranja y salen en el plano de arriba a la derecha.</span></li>
+      <li><span><b>Haz el reto de 60 segundos.</b> Mete todos los goles y canastas que puedas en un minuto.</span></li>
+      <li><span><b>Llévate tu código.</b> Al terminar ves tu informe de lanzamientos, como en la app TPL, y tu descuento:
+        <span class="tramos">
+          <span><b>5 %</b>3 aciertos</span><span><b>10 %</b>6 aciertos</span><span><b>15 %</b>10 aciertos</span>
+        </span></span></li>
+    </ol>
+    <p id="rutaIntroEstado"></p>
+    <div class="botones">
+      <button id="rutaEmpezar" type="button" class="prim">Empezar a pie</button>
+    </div>
+    <p class="nota">Códigos de demostración. En la empresa real cada persona recibiría uno único por correo,
+      válido una vez en su primer bono o reserva. Los colaboradores que aparecen en la maqueta son los del punto 6
+      del proyecto y su colaboración es simulada.</p>
+  </div>
+</div>
+
+<div id="premio" role="dialog" aria-modal="true" aria-labelledby="pTit" hidden>
+  <div class="panel caja">
+    <button id="pCerrar" type="button" aria-label="Cerrar">×</button>
+    <span class="kick">Resultado del reto · app TPL</span>
+    <h2 id="pTit"></h2>
+    <div id="pDatos"></div>
+    <div class="mapaFila">
+      <div>
+        <h3>Mapa de lanzamientos</h3>
+        <canvas id="pMapa" width="8" height="8" aria-label="Plano con el sitio desde el que se hizo cada lanzamiento"></canvas>
+        <div class="leyMapa"><span><i style="background:#21c063"></i>Acierto</span><span><i style="background:#e5484d"></i>Fallo</span></div>
+      </div>
+      <div>
+        <h3>Tu premio</h3>
+        <div id="pCodigo" class="pCodigo">
+          <span id="pCodTit"></span>
+          <span id="pCod"></span>
+          <p id="pCodTxt"></p>
+          <button id="pCopiar" type="button">Copiar código</button>
+        </div>
+        <p class="patroc">Premios con la colaboración de <b>Fisioterapia Teatinos Salud</b>, <b>Bebidas Sierra Blanca</b>
+          y <b>adidas</b>.</p>
+      </div>
+    </div>
+    <div class="botones">
+      <button id="pRepetir" type="button" class="prim">Repetir el reto</button>
+      <button id="pRuta" type="button">Buscar balones</button>
+    </div>
+  </div>
+</div>
+
 <div id="ayuda" role="dialog" aria-modal="true" aria-labelledby="aTit" hidden>
   <div class="panel caja">
     <button id="aCerrar" type="button" aria-label="Cerrar la ayuda">×</button>
@@ -702,6 +859,9 @@ img{max-width:100%}
       <dt>Presentación</dt><dd>Recorrido de minuto y medio con voz, pensado para presentar el proyecto.</dd>
       <dt>Obra</dt><dd>La construcción mes a mes, de la parcela vacía a la apertura, según el cronograma.</dd>
       <dt>Ligero</dt><dd>Quita sombras y detalle para que vaya fluido en un ordenador lento o en un proyector.</dd>
+      <dt>Reto TPL</dt><dd>Juego para el público: encontrar los tres balones escondidos (uno de cada deporte),
+        hacer el reto de 60 segundos y conseguir un código de descuento del 5, el 10 o el 15 %. Al terminar sale
+        el informe de lanzamientos, como en la app TPL. Las vallas de las pistas llevan a los colaboradores del punto 6.</dd>
       <dt>Informe</dt><dd>Al seguir a un jugador, «Ver su informe» enseña lo que recibiría el club: distancia,
         velocidades, esprints, mapa de calor y, en el partido de la pista 1, balones tocados y lanzamientos.</dd>
     </dl>
@@ -8657,6 +8817,7 @@ function iniciarMaqueta() {
     }
     fp.zona = '';
     sonar('lanzar', 0.4);
+    mostrarBalonesRuta(); marcarRuta();
     pedir();
   }
   function salirAPie() {
@@ -8680,6 +8841,7 @@ function iniciarMaqueta() {
     $('bPie').classList.remove('on');
     $('bPie').setAttribute('aria-pressed', 'false');
     cerrarFicha();
+    mostrarBalonesRuta(); marcarRuta();
     // la órbita arranca en los ojos y se aleja hacia atrás
     const fx = Math.sin(fp.yaw), fz = -Math.cos(fp.yaw);
     obj.set(fp.x, SUELO + OJOS, -fp.y);
@@ -8776,6 +8938,7 @@ function iniciarMaqueta() {
     if (mini.width !== px) { mini.width = mini.height = px; miniBase = baseMini(px); }
     const k = px / MLADO;
     mctx.drawImage(miniBase, 0, 0);
+    pintarRutaMini(k, px);
     mctx.save();
     mctx.translate((limitar(fp.x, MX0 + 2, MX0 + MLADO - 2) - MX0) * k,
       px - (limitar(fp.y, MY0 + 2, MY0 + MLADO - 2) - MY0) * k);
@@ -8890,7 +9053,7 @@ function iniciarMaqueta() {
     b.r = cesta ? 0.12 : 0.095; b.e = cesta ? 0.76 : 0.66;
     b.m.material = cesta ? matCesta : matMano;
     b.m.scale.setScalar(b.r);
-    b.t = 0; b.hecho = false; b.tocado = false; b.quieto = false; b.m.visible = true;
+    b.t = 0; b.hecho = false; b.tocado = false; b.quieto = false; b.m.visible = true; b.tiro = null;
     balones.push(b);
     return b;
   }
@@ -8902,7 +9065,7 @@ function iniciarMaqueta() {
   }
   /* Reto: cuántas canastas y goles caben en un minuto. La mejor marca se guarda
      en el navegador de quien juega. */
-  const reto = { activo: false, fin: 0, puntos: 0, mejor: 0, seg: -1 };
+  const reto = { activo: false, fin: 0, puntos: 0, mejor: 0, seg: -1, tiros: [] };
   try { reto.mejor = Number(localStorage.getItem('tpl-reto')) || 0; } catch (e) { reto.mejor = 0; }
   function tanteo(acierto) {
     if (reto.activo && acierto) reto.puntos++;
@@ -8914,7 +9077,7 @@ function iniciarMaqueta() {
   }
   function alternarReto() {
     if (reto.activo) { acabarReto(true); return; }
-    reto.activo = true; reto.puntos = 0; reto.fin = performance.now() + 60000; reto.seg = 60;
+    reto.activo = true; reto.puntos = 0; reto.tiros = []; reto.fin = performance.now() + 60000; reto.seg = 60;
     $('bReto').classList.add('on'); $('bReto').textContent = 'Parar el reto';
     avisar('¡60 segundos!'); sonar('silbato');
     tanteo(); pedir();
@@ -8928,6 +9091,7 @@ function iniciarMaqueta() {
       if (record) { reto.mejor = reto.puntos; try { localStorage.setItem('tpl-reto', String(reto.mejor)); } catch (e) { /* sin almacenamiento */ } }
       avisar(record ? '¡Nueva marca: ' + reto.puntos + '!' : 'Tiempo: ' + reto.puntos + (reto.puntos === 1 ? ' acierto' : ' aciertos'));
       sonar('silbato'); if (record) sonar('grada');
+      setTimeout(mostrarPremio, 900);
     }
     tanteo();
   }
@@ -8991,7 +9155,7 @@ function iniciarMaqueta() {
       if (dh > 0.6) continue;
       if (!b.hecho && y0 >= ARO_H && p.y < ARO_H && dh < ARO_R - 0.015) {
         b.hecho = true; v.x *= 0.3; v.z *= 0.3;
-        fp.canastas++; tanteo(true); avisar('¡Canasta!');
+        fp.canastas++; if (b.tiro) b.tiro.ok = 'canasta'; tanteo(true); avisar('¡Canasta!');
         sonar('red'); sonar('grada');
         continue;
       }
@@ -9011,7 +9175,7 @@ function iniciarMaqueta() {
         const lat = enY ? p.x - g.c[0] : -p.z - g.c[1];
         if ((a0 - linea) * g.fuera >= 0 || (a1 - linea) * g.fuera < 0 || Math.abs(lat) > 1.5) continue;
         b.hecho = true; v.multiplyScalar(0.14);
-        fp.goles++; tanteo(true); avisar('¡Gol!');
+        fp.goles++; if (b.tiro) b.tiro.ok = 'gol'; tanteo(true); avisar('¡Gol!');
         const mk = M.marcadores[g.pista];
         if (g.pista === 0) { extraP[g.lado === 'a' ? 'a' : 'b']++; claveP = ''; actualizarPartido(); }
         else if (mk) mk.poner(mk.a + (g.lado === 'a' ? 1 : 0), mk.b + (g.lado === 'b' ? 1 : 0));
@@ -9052,10 +9216,373 @@ function iniciarMaqueta() {
     const b = nuevoBalon(enRect(fp.x, fp.y, PL.BLOQ));
     b.p.set(fp.x, SUELO + OJOS + fp.alto - 0.18, -fp.y).addScaledVector(d, 0.55);
     b.v.copy(d).multiplyScalar(6.2 + 9.8 * f);
+    if (reto.activo) { b.tiro = { x: fp.x, y: fp.y, ok: false }; reto.tiros.push(b.tiro); }
     b.m.position.copy(b.p);
     sonar('lanzar');
     pedir();
   }
+
+
+  /* ---------------------------------------------------------- Reto TPL
+     Ruta por la instalación: tres balones escondidos, uno de cada deporte.
+     Al encontrarlos se desbloquea el código de descuento del reto de 60 s.
+     Los códigos son de demostración: en la empresa real cada persona
+     recibiría uno único por correo. */
+  const RUTA_BALONES = [
+    { id: 'bm', nombre: 'Balón de balonmano', x: 55.2, y: 40, h: 2.3,
+      zona: 'Graderío de la pista 2',
+      txt: 'La pista 2 tiene 480 plazas de grada: 240 en el lateral sur y 120 en cada fondo. Aquí se juegan los partidos y los torneos.',
+      base: '#1f4fb8', linea: '#ffffff' },
+    { id: 'fs', nombre: 'Balón de fútbol sala', x: 24, y: 15.6, h: 1.25,
+      zona: 'Sala de análisis de vídeo',
+      txt: 'Aquí los analistas preparan los clips y el informe de cada sesión, que llega al club por la app TPL en menos de 24 horas. Las pantallas enseñan lo que graban las 10 cámaras.',
+      base: '#f4f2ea', linea: '#16233d' },
+    { id: 'bc', nombre: 'Balón de baloncesto', x: 44.4, y: 86, h: 1.6,
+      zona: 'Pistas de baloncesto',
+      txt: 'Tres pistas de baloncesto de 28 × 15 metros, con las medidas de la normativa NIDE. Una de ellas acoge las sesiones semanales de baloncesto en silla de ruedas.',
+      base: '#d8641f', linea: '#1a1a1a' },
+  ];
+  const PREMIOS = [
+    { min: 10, pct: 15, cod: 'TPL15' },
+    { min: 6, pct: 10, cod: 'TPL10' },
+    { min: 3, pct: 5, cod: 'TPL5' },
+  ];
+  const ruta = { activa: false, hechos: new Set(), t: 0, cartaHasta: 0 };
+  try {
+    for (const id of JSON.parse(localStorage.getItem('tpl-ruta') || '[]')) ruta.hechos.add(id);
+  } catch (e) { /* sin almacenamiento */ }
+  const rutaCompleta = () => ruta.hechos.size >= RUTA_BALONES.length;
+  function guardarRuta() {
+    try { localStorage.setItem('tpl-ruta', JSON.stringify([...ruta.hechos])); } catch (e) { /* sin almacenamiento */ }
+  }
+
+  function texturaBalon(base, linea) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 256, 128);
+    g.strokeStyle = linea; g.lineWidth = 7;
+    for (const x of [0, 64, 128, 192]) { g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 30, 40, x + 30, 88, x, 128); g.stroke(); }
+    g.beginPath(); g.moveTo(0, 64); g.lineTo(256, 64); g.stroke();
+    const t = new THREE.CanvasTexture(c);
+    if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  const geoColumna = new THREE.CylinderGeometry(0.5, 0.5, 12, 24, 1, true);
+  const geoAro = new THREE.RingGeometry(0.7, 1.05, 40).rotateX(-Math.PI / 2);
+  const geoPremio = new THREE.SphereGeometry(0.34, 28, 18);
+  for (const r of RUTA_BALONES) {
+    const grupo = new THREE.Group();
+    const bola = new THREE.Mesh(geoPremio, new THREE.MeshStandardMaterial({
+      map: texturaBalon(r.base, r.linea), roughness: 0.5, emissive: 0xff7a1a, emissiveIntensity: 0.18 }));
+    const columna = new THREE.Mesh(geoColumna, new THREE.MeshBasicMaterial({
+      color: 0xff7a1a, transparent: true, opacity: 0.45, depthWrite: false,
+      side: THREE.DoubleSide, fog: false }));
+    columna.position.y = 6;
+    const aro = new THREE.Mesh(geoAro, new THREE.MeshBasicMaterial({
+      color: 0xff7a1a, transparent: true, opacity: 0.85, depthWrite: false, fog: false,
+      polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+    aro.position.y = 0.02;
+    grupo.add(bola, columna, aro);
+    grupo.position.set(r.x, SUELO, -r.y);
+    grupo.visible = false;
+    r.grupo = grupo; r.bola = bola; r.columna = columna; r.aro = aro;
+    scene.add(grupo);
+  }
+  function mostrarBalonesRuta() {
+    for (const r of RUTA_BALONES) r.grupo.visible = ruta.activa && fp.activa && !ruta.hechos.has(r.id);
+  }
+  function marcarRuta() {
+    const n = ruta.hechos.size, N = RUTA_BALONES.length;
+    $('rutaChip').hidden = !(ruta.activa && fp.activa);
+    $('rutaNum').textContent = n + '/' + N;
+    $('rutaEstado').textContent = n >= N ? 'Código desbloqueado · pulsa «Reto de 60 s»'
+      : 'Busca las columnas de luz naranja · también salen en el plano';
+    $('rutaPuntos').replaceChildren(...RUTA_BALONES.map(r => {
+      const s = document.createElement('i');
+      s.className = ruta.hechos.has(r.id) ? 'si' : '';
+      s.title = r.nombre;
+      return s;
+    }));
+  }
+  function empezarRuta() {
+    $('rutaIntro').hidden = true;
+    ruta.activa = true;
+    if (!fp.activa) entrarAPie(36, -6, 0);
+    mostrarBalonesRuta(); marcarRuta();
+    avisar(rutaCompleta() ? '¡A por el reto!' : '¡Busca los 3 balones!');
+    sonar('silbato');
+    pedir();
+  }
+  function abrirIntroRuta() {
+    $('rutaIntroEstado').textContent = rutaCompleta()
+      ? 'Ya tienes los 3 balones: solo te queda el reto.'
+      : 'Llevas ' + ruta.hechos.size + ' de 3 balones.';
+    $('rutaIntro').hidden = false;
+    $('rutaEmpezar').focus();
+  }
+  function cartaRuta(r) {
+    $('rutaCartaZona').textContent = r.zona;
+    $('rutaCartaTit').textContent = r.nombre + ' encontrado · ' + ruta.hechos.size + '/3';
+    $('rutaCartaTxt').textContent = r.txt;
+    $('rutaCarta').hidden = false;
+    ruta.cartaHasta = performance.now() + 7000;
+  }
+  function animarRuta(dt) {
+    ruta.t += dt;
+    if (ruta.cartaHasta && performance.now() > ruta.cartaHasta) { ruta.cartaHasta = 0; $('rutaCarta').hidden = true; }
+    if (!ruta.activa || !fp.activa) return false;
+    for (const r of RUTA_BALONES) {
+      if (!r.grupo.visible) continue;
+      r.bola.position.y = r.h + Math.sin(ruta.t * 2.2 + r.x) * 0.16;
+      r.bola.rotation.y += dt * 1.6;
+      r.columna.material.opacity = 0.38 + 0.14 * Math.sin(ruta.t * 3 + r.y);
+      r.aro.scale.setScalar(1 + 0.12 * Math.sin(ruta.t * 3));
+      if (Math.hypot(fp.x - r.x, fp.y - r.y) < 3.4) {
+        ruta.hechos.add(r.id); guardarRuta();
+        r.grupo.visible = false;
+        sonar('red'); sonar('grada');
+        if (rutaCompleta()) { avisar('¡Código desbloqueado!'); sonar('silbato'); }
+        else avisar('¡' + ruta.hechos.size + ' de 3!');
+        cartaRuta(r); marcarRuta();
+      }
+    }
+    return true;
+  }
+  function pintarRutaMini(k, px) {
+    if (!ruta.activa) return;
+    const a = 0.55 + 0.45 * Math.sin(performance.now() / 260);
+    for (const r of RUTA_BALONES) {
+      if (ruta.hechos.has(r.id)) continue;
+      const X = (r.x - MX0) * k, Y = px - (r.y - MY0) * k;
+      mctx.beginPath(); mctx.arc(X, Y, px * 0.04, 0, Math.PI * 2);
+      mctx.fillStyle = 'rgba(255,122,26,' + a.toFixed(2) + ')'; mctx.fill();
+      mctx.lineWidth = Math.max(1, px * 0.01); mctx.strokeStyle = '#fff'; mctx.stroke();
+    }
+  }
+
+  /* ---------------------------------------------- vallas de los colaboradores
+     Diseño de cada anuncio: fondo con degradado, franja diagonal, icono propio
+     dibujado aquí (sin logotipos de marcas), nombre y lema. */
+  const PATROCINIOS = [
+    { nom: 'FISIOTERAPIA TEATINOS SALUD', lema: 'Recupérate antes · 15 % para socios TPL',
+      c1: '#0f5c63', c2: '#16305c', ac: '#3fd1bd', tinta: '#ffffff', icono: 'cruz' },
+    { nom: 'adidas', lema: 'Material deportivo · 20 % para socios TPL', minus: true,
+      c1: '#141414', c2: '#2b2b2b', ac: '#ffffff', tinta: '#ffffff', icono: null },
+    { nom: 'BEBIDAS SIERRA BLANCA', lema: 'Agua e isotónicos de Málaga',
+      c1: '#1d6fc4', c2: '#0b3c78', ac: '#8fd3ff', tinta: '#ffffff', icono: 'gota' },
+    { nom: 'SUMINISTROS DEPORTIVOS TORCAL', lema: 'Todo el material para tu club',
+      c1: '#f07a1e', c2: '#c4470a', ac: '#ffd27a', tinta: '#ffffff', icono: 'monte' },
+    { nom: 'TRES PISTAS LAB', lema: 'Descarga la app TPL · Juega el Reto TPL',
+      c1: '#16305c', c2: '#0e1c33', ac: '#f07a1e', tinta: '#ffffff', icono: 'play' },
+  ];
+  const FUENTE = 'Archivo, Helvetica, Arial, sans-serif';
+  function icono(g, tipo, cx, cy, r, ac, fondo) {
+    if (!tipo) return;
+    g.save();
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fillStyle = ac; g.fill();
+    g.fillStyle = fondo; g.strokeStyle = fondo;
+    const k = r / 50;
+    g.translate(cx, cy); g.scale(k, k);
+    g.beginPath();
+    if (tipo === 'cruz') { g.fillRect(-11, -30, 22, 60); g.fillRect(-30, -11, 60, 22); }
+    else if (tipo === 'gota') {
+      g.moveTo(0, -32); g.bezierCurveTo(14, -12, 26, 2, 26, 12);
+      g.arc(0, 12, 26, 0, Math.PI); g.bezierCurveTo(-26, 2, -14, -12, 0, -32); g.fill();
+    } else if (tipo === 'monte') {
+      g.moveTo(-34, 22); g.lineTo(-12, -14); g.lineTo(0, 4); g.lineTo(12, -24); g.lineTo(36, 22);
+      g.closePath(); g.fill();
+    } else if (tipo === 'play') { g.moveTo(-12, -22); g.lineTo(24, 0); g.lineTo(-12, 22); g.closePath(); g.fill(); }
+    g.restore();
+  }
+  /* pinta un anuncio en el rectángulo (x, 0, w, h) del canvas */
+  function anuncio(g, p, x, w, h, conLema) {
+    const gr = g.createLinearGradient(x, 0, x + w, h);
+    gr.addColorStop(0, p.c1); gr.addColorStop(1, p.c2);
+    g.fillStyle = gr; g.fillRect(x, 0, w, h);
+    // franjas diagonales de acento
+    g.save(); g.beginPath(); g.rect(x, 0, w, h); g.clip();
+    g.globalAlpha = 0.16; g.fillStyle = p.ac;
+    for (const f of [0.68, 0.76]) {
+      g.beginPath(); g.moveTo(x + w * f, 0); g.lineTo(x + w * f + h * 0.9, 0);
+      g.lineTo(x + w * f + h * 0.4, h); g.lineTo(x + w * f - h * 0.5, h); g.fill();
+    }
+    g.globalAlpha = 1;
+    g.fillStyle = p.ac; g.fillRect(x, h - h * 0.07, w, h * 0.07);
+    g.restore();
+    const r = h * 0.3, ix = x + h * 0.55;
+    icono(g, p.icono, ix, h * 0.47, r, p.ac, p.c2);
+    const tx = p.icono ? ix + r + h * 0.28 : x + h * 0.45;
+    const ancho = x + w - tx - h * 0.35;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = p.tinta;
+    let tam = h * (p.minus ? (conLema ? 0.5 : 0.62) : (conLema ? 0.34 : 0.42));
+    const ajustar = (txt, peso, t) => {
+      g.font = peso + ' ' + t + 'px ' + FUENTE;
+      while (g.measureText(txt).width > ancho && t > 8) { t -= 1; g.font = peso + ' ' + t + 'px ' + FUENTE; }
+      return t;
+    };
+    if (conLema) {
+      tam = ajustar(p.nom, 800, tam);
+      g.fillText(p.nom, tx, h * 0.5);
+      const t2 = ajustar(p.lema, 600, h * 0.17);
+      g.globalAlpha = 0.9; g.fillStyle = p.ac === '#ffffff' ? '#d9d9d9' : p.ac;
+      g.font = '600 ' + t2 + 'px ' + FUENTE; g.fillText(p.lema, tx, h * 0.78); g.globalAlpha = 1;
+    } else {
+      tam = ajustar(p.nom, 800, tam);
+      g.textBaseline = 'middle'; g.fillText(p.nom, tx, h * 0.5);
+    }
+  }
+  function texturaValla(p) {
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 180;
+    anuncio(c.getContext('2d'), p, 0, 1200, 180, true);
+    const t = new THREE.CanvasTexture(c);
+    if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }
+  const matVallas = PATROCINIOS.map(p => {
+    const t = texturaValla(p);
+    return new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t,
+      emissiveIntensity: 0.32, roughness: 0.45 });
+  });
+  const matDorso = new THREE.MeshStandardMaterial({ color: 0x16305c, roughness: 0.8 });
+  const geoValla = new THREE.BoxGeometry(6, 0.9, 0.06);
+  const VALLAS = [];
+  /* Las vallas van pegadas al borde de la pastilla, lejos de las líneas de banda
+     y de fondo para dejar sitio a los saques, y nunca delante de los banquillos.
+     Giro 0 = mira al sur; PI/2 = al este; PI = al norte; -PI/2 = al oeste. */
+  // pista 1: banda oeste (la este es de los banquillos y la mesa), mirando a la pista
+  [57, 65, 75.5, 83.5].forEach((y, i) => VALLAS.push({ x: PL.P1.x + 0.35, y, rot: Math.PI / 2, m: i }));
+  // pista 1: fondos, a los lados de cada portería
+  [7.5, 22.5].forEach((x, i) => {
+    VALLAS.push({ x, y: PL.P1.y + 0.35, rot: Math.PI, m: (i + 1) % PATROCINIOS.length });
+    VALLAS.push({ x, y: PL.P1.y + PL.P1.h - 0.35, rot: 0, m: (i + 3) % PATROCINIOS.length });
+  });
+  for (const v of VALLAS) {
+    const mats = [matDorso, matDorso, matDorso, matDorso, matVallas[v.m], matDorso];
+    const malla = new THREE.Mesh(geoValla, mats);
+    malla.position.set(v.x, SUELO + 0.47, -v.y);
+    malla.rotation.y = v.rot;
+    malla.castShadow = true; malla.receiveShadow = true;
+    scene.add(malla);
+  }
+
+  /* Pantallas LED en el zócalo que separa cada grada de la pista 2 de la cancha
+     (el hueco azul bajo la red). Los anuncios pasan despacio. */
+  const LED_M = 12;                                   // metros que ocupa una vuelta de anuncios
+  const ledCanvas = document.createElement('canvas');
+  ledCanvas.width = 3000; ledCanvas.height = 170;
+  {
+    const g = ledCanvas.getContext('2d'), w = ledCanvas.width / PATROCINIOS.length;
+    PATROCINIOS.forEach((p, i) => anuncio(g, p, i * w, w, ledCanvas.height, true));
+    g.fillStyle = 'rgba(0,0,0,.16)';                  // rejilla de píxeles de la pantalla
+    for (let x = 0; x < ledCanvas.width; x += 4) g.fillRect(x, 0, 1, ledCanvas.height);
+    for (let y = 0; y < ledCanvas.height; y += 4) g.fillRect(0, y, ledCanvas.width, 1);
+  }
+  const LEDS = [];
+  function pantallaLED(cx, cy, largo, rot, z0, alto, fase) {
+    const t = new THREE.CanvasTexture(ledCanvas);
+    if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.RepeatWrapping; t.repeat.x = largo / LED_M; t.offset.x = fase; t.anisotropy = 4;
+    const mat = new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t,
+      emissiveIntensity: 0.6, roughness: 0.35 });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(largo, alto), mat);
+    m.position.set(cx, z0 + alto / 2, -cy);
+    m.rotation.y = rot;
+    scene.add(m);
+    LEDS.push(t);
+  }
+  // mismo trazado que el zócalo de la escena (de 0,12 a 0,87 m, 7 cm de grueso)
+  pantallaLED(31.5, 23.2 + 0.046, 40, Math.PI, 0.15, 0.68, 0);            // grada sur
+  pantallaLED(9.35 + 0.046, 34.25, 20, Math.PI / 2, 0.15, 0.68, 0.33);    // fondo oeste
+  pantallaLED(53.65 - 0.046, 34.25, 20, -Math.PI / 2, 0.15, 0.68, 0.66);  // fondo este
+  function moverLED(dt) { for (const t of LEDS) t.offset.x = (t.offset.x + dt * 0.03) % 1; }
+
+
+  /* --------------------------------------------- tarjeta del resultado del reto */
+  function mostrarPremio() {
+    const tiros = reto.tiros || [];
+    const goles = tiros.filter(t => t.ok === 'gol').length;
+    const canastas = tiros.filter(t => t.ok === 'canasta').length;
+    const pct = tiros.length ? Math.round(100 * (goles + canastas) / tiros.length) : 0;
+    const datos = [['Aciertos', reto.puntos, ''], ['Goles', goles, ''], ['Canastas', canastas, ''],
+      ['Lanzamientos', tiros.length, ''], ['Acierto', pct, '%'], ['Mejor marca', reto.mejor, '']];
+    $('pDatos').replaceChildren(...datos.map(([k, v, u]) => {
+      const d = document.createElement('div');
+      d.innerHTML = '<span class="k"></span><span class="v"></span>';
+      d.querySelector('.k').textContent = k;
+      d.querySelector('.v').textContent = v;
+      if (u) { const s = document.createElement('small'); s.textContent = u; d.querySelector('.v').appendChild(s); }
+      return d;
+    }));
+    $('pTit').textContent = reto.puntos === 1 ? '¡1 acierto en 60 segundos!' : '¡' + reto.puntos + ' aciertos en 60 segundos!';
+    // mapa de lanzamientos sobre el plano
+    const cv = $('pMapa'), px = Math.round(Math.min(560, cv.clientWidth || 420) * Math.min(devicePixelRatio || 1, 2));
+    cv.width = cv.height = px;
+    const g = cv.getContext('2d'), k = px / MLADO;
+    g.drawImage(baseMini(px), 0, 0);
+    for (const t of tiros) {
+      const X = (t.x - MX0) * k, Y = px - (t.y - MY0) * k;
+      g.beginPath(); g.arc(X, Y, Math.max(3, px * 0.014), 0, Math.PI * 2);
+      g.fillStyle = t.ok ? '#21c063' : '#e5484d'; g.fill();
+      g.lineWidth = Math.max(1, px * 0.004); g.strokeStyle = '#fff'; g.stroke();
+    }
+    const premio = PREMIOS.find(p => reto.puntos >= p.min);
+    const caja = $('pCodigo');
+    if (!rutaCompleta()) {
+      const faltan = RUTA_BALONES.length - ruta.hechos.size;
+      caja.className = 'pCodigo bloq';
+      $('pCodTit').textContent = premio ? 'Tu código del ' + premio.pct + ' % está bloqueado' : 'Código bloqueado';
+      $('pCod').textContent = '· · · · ·';
+      $('pCodTxt').textContent = 'Encuentra ' + (faltan === 1 ? 'el balón que te falta' : 'los ' + faltan + ' balones que te faltan')
+        + ' por la instalación para desbloquearlo. Pulsa «Ruta TPL» para verlos.';
+      $('pCopiar').hidden = true;
+    } else if (!premio) {
+      caja.className = 'pCodigo bloq';
+      $('pCodTit').textContent = 'Casi lo tienes';
+      $('pCod').textContent = '· · · · ·';
+      $('pCodTxt').textContent = 'Con ' + PREMIOS[2].min + ' aciertos consigues un 5 % de descuento. Te '
+        + (PREMIOS[2].min - reto.puntos === 1 ? 'falta 1' : 'faltan ' + (PREMIOS[2].min - reto.puntos)) + '. ¡Prueba otra vez!';
+      $('pCopiar').hidden = true;
+    } else {
+      caja.className = 'pCodigo';
+      $('pCodTit').textContent = premio.pct + ' % de descuento en tu primer bono o reserva';
+      $('pCod').textContent = premio.cod;
+      const sig = PREMIOS.slice().reverse().find(p => p.min > reto.puntos);
+      $('pCodTxt').textContent = sig
+        ? 'Con ' + sig.min + ' aciertos subes al ' + sig.pct + ' %.'
+        : 'Has conseguido el premio máximo.';
+      $('pCopiar').hidden = false;
+      $('pCopiar').textContent = 'Copiar código';
+    }
+    $('premio').hidden = false;
+    if (bloqueado() && document.exitPointerLock) document.exitPointerLock();
+    $('pRepetir').focus();
+  }
+  function cerrarPremio() { $('premio').hidden = true; }
+  $('pCerrar').onclick = cerrarPremio;
+  $('pRepetir').onclick = () => { cerrarPremio(); if (!fp.activa) entrarAPie(36, -6, 0); alternarReto(); };
+  $('pRuta').onclick = () => { cerrarPremio(); empezarRuta(); };
+  $('pCopiar').onclick = () => {
+    const txt = $('pCod').textContent;
+    const ok = () => { $('pCopiar').textContent = 'Copiado'; };
+    const mal = () => {
+      const r = document.createRange(); r.selectNodeContents($('pCod'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      $('pCopiar').textContent = 'Selecciónalo y cópialo';
+    };
+    try { navigator.clipboard.writeText(txt).then(ok, mal); } catch (e) { mal(); }
+  };
+  $('bRutaTPL').onclick = abrirIntroRuta;
+  $('bRutaPie').onclick = () => (ruta.activa ? abrirIntroRuta() : empezarRuta());
+  $('rutaEmpezar').onclick = empezarRuta;
+  $('rutaCerrar').onclick = () => { $('rutaIntro').hidden = true; };
+  $('rutaCartaCerrar').onclick = () => { ruta.cartaHasta = 0; $('rutaCarta').hidden = true; };
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('premio').hidden) { cerrarPremio(); e.stopPropagation(); }
+    else if (!$('rutaIntro').hidden) { $('rutaIntro').hidden = true; e.stopPropagation(); }
+  }, true);
+  marcarRuta();
 
   /* ------------------------------------------------- analizar a un jugador
      Al pulsar sobre un jugador la cámara lo sigue y se pintan su rastro, su
@@ -9766,6 +10293,8 @@ function iniciarMaqueta() {
       pedido = true;
     }
     if (fp.activa && avanzarAPie(dtReal)) pedido = true;
+    if (animarRuta(dtReal)) pedido = true;
+    if (animar) moverLED(dts);
     if (balones.length && moverBalones(dts)) pedido = true;
     if (avisoHasta && ahora > avisoHasta) { avisoHasta = 0; $('aviso').hidden = true; }
     if (!pedido) { parado = true; return; }
