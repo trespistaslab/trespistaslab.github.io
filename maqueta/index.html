@@ -630,6 +630,37 @@ img{max-width:100%}
     .mapaFila { grid-template-columns: 1fr; }
     #rutaChip { top: calc(var(--cab, 80px) + 78px); max-width: calc(100vw - 180px); }
   }
+
+  /* ---------- barra ordenada ---------- */
+  .ic { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.9;
+    stroke-linecap: round; stroke-linejoin: round; }
+  #bPres .ic, #bRutaTPL .ic { fill: currentColor; stroke-width: 1.2; }
+  #filaOps button:not(#bPant):not(#bAyuda) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  #dock button.reto .ic { color: var(--acento); }
+  #capas { align-self: center; width: min(430px, 100%); padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #capas .aTit { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--tinta-suave); padding: 2px 6px; }
+  #capas button { display: grid; text-align: left; white-space: normal; border-radius: 11px; padding: 8px 11px;
+    background: var(--chip); border-color: transparent; box-shadow: none; }
+  #capas button span { font-family: var(--f-texto); font-weight: 400; font-size: 11.5px; color: var(--tinta-suave); }
+  #capas button.on { background: #17315f; color: #fff; }
+  #capas button.on span { color: #C9D6EC; }
+  #bAyuda2 { display: none; }
+  #bAyuda2::after { display: none; }
+  body.apie #capas, body.obra #capas { display: none; }
+  @media (max-width: 760px) {
+    #dock #filaOps #bPres { font-size: 10px; }
+    #pie { padding-left: 10px; padding-right: 10px; }
+    #dock { align-self: stretch; }
+    #dock #filaOps { display: grid; grid-template-columns: 1.3fr repeat(5, minmax(0, 1fr)); gap: 2px; overflow: visible; }
+    #dock #filaOps button:not(#bPant):not(#bAyuda) { flex-direction: column; gap: 3px; padding: 7px 0 6px;
+      font-size: 10.5px; border-radius: 12px; min-width: 0; }
+    #dock #filaOps .ic { width: 20px; height: 20px; }
+    #dock .sep, #bPant, #bAyuda { display: none; }
+    #ajustes #bAyuda2 { display: grid; }
+    #dock #vistas { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  }
 </style>
 
 <div id="escena"><canvas id="lienzo" aria-label="Maqueta 3D de Tres Pistas Lab"></canvas></div>
@@ -767,8 +798,18 @@ img{max-width:100%}
     <span class="pista">W A S D para andar · ratón para mirar · clic o espacio para lanzar ·
       E abre la ficha · Esc para salir</span>
   </div>
+  <div id="capas" class="caja" hidden>
+    <span class="aTit">Qué quieres ver</span>
+    <button id="bEtq" type="button" aria-pressed="false"><b>Fichas</b><span>Nombres de cada zona</span></button>
+    <button id="bCota" type="button" aria-pressed="false"><b>Cotas</b><span>Medidas de pistas y parcela</span></button>
+    <button id="bCam" type="button" aria-pressed="false"><b>Cámaras</b><span>Qué ve cada una de las 10</span></button>
+    <button id="bInt" type="button" aria-pressed="false"><b>Interior</b><span>El edificio sin cubierta</span></button>
+    <button id="bSeg" type="button" aria-pressed="false" title="Recorridos de evacuación, salidas y medios de emergencia"><b>Evacuación</b><span>Salidas y emergencias</span></button>
+    <button id="bObra" type="button" aria-pressed="false" title="La construcción mes a mes, según el cronograma (tecla O)"><b>Obra</b><span>Montaje mes a mes</span></button>
+  </div>
   <div id="ajustes" class="caja" hidden>
     <span class="aTit">Ajustes de la maqueta</span>
+    <button id="bAyuda2" type="button"><b>Ayuda</b><span>Cómo moverse por la maqueta</span></button>
     <button id="bAnim" type="button" aria-pressed="false"><b>Movimiento</b><span>Jugadores, coches y gente de paso</span></button>
     <button id="bCal" type="button" aria-pressed="false"><b>Nitidez máxima</b><span>Se ve mejor, aunque puede ir menos fluida</span></button>
     <button id="bLigero" type="button" aria-pressed="false"><b>Modo ligero</b><span>Sin sombras, para ordenadores lentos o proyectores</span></button>
@@ -776,19 +817,13 @@ img{max-width:100%}
   <div id="dock" class="caja">
     <div class="fila" id="vistas" role="group" aria-label="Vistas"></div>
     <div class="fila" id="filaOps">
-      <button id="bPres" type="button" aria-pressed="false" class="destacado" title="Recorrido de un minuto y medio con voz, para presentar el proyecto">▶ Presentación</button>
-      <button id="bRuta" type="button" aria-pressed="false" title="Visita guiada con subtítulos">Recorrido</button>
-      <button id="bPie" type="button" aria-pressed="false" title="Recorre la instalación en primera persona (tecla V)">A pie</button>
-      <button id="bRutaTPL" type="button" class="reto" title="Encuentra 3 balones, supera el reto de 60 s y consigue un código de descuento"><b>★</b>Reto TPL</button>
+      <button id="bPres" type="button" aria-pressed="false" class="destacado" title="Recorrido de un minuto y medio con voz, para presentar el proyecto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Presentación</span></button>
+      <button id="bRuta" type="button" aria-pressed="false" title="Visita guiada con subtítulos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/></svg><span>Recorrido</span></button>
+      <button id="bPie" type="button" aria-pressed="false" title="Recorre la instalación en primera persona (tecla V)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M12 8l-3 5 3 3v5M12 8l3 4h3M9 13l-2 8"/></svg><span>A pie</span></button>
+      <button id="bRutaTPL" type="button" class="reto" title="Encuentra 3 balones, supera el reto de 60 s y consigue un código de descuento"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Reto TPL</span></button>
       <i class="sep" aria-hidden="true"></i>
-      <button id="bEtq" type="button" aria-pressed="false">Fichas</button>
-      <button id="bCota" type="button" aria-pressed="false">Cotas</button>
-      <button id="bCam" type="button" aria-pressed="false">Cámaras</button>
-      <button id="bInt" type="button" aria-pressed="false">Interior</button>
-      <button id="bSeg" type="button" aria-pressed="false" title="Recorridos de evacuación, salidas y medios de emergencia">Evacuación</button>
-      <button id="bObra" type="button" aria-pressed="false" title="La construcción mes a mes, según el cronograma (tecla O)">Obra</button>
-      <i class="sep" aria-hidden="true"></i>
-      <button id="bAjus" type="button" aria-expanded="false" aria-controls="ajustes">Ajustes</button>
+      <button id="bCapas" type="button" aria-expanded="false" aria-controls="capas" title="Fichas, cotas, cámaras, interior, evacuación y obra"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Capas</span></button>
+      <button id="bAjus" type="button" aria-expanded="false" aria-controls="ajustes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Ajustes</span></button>
       <button id="bPant" type="button" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
       <button id="bAyuda" type="button" aria-label="Ayuda y atajos" aria-expanded="false" title="Ayuda y atajos de teclado">?</button>
     </div>
@@ -5453,6 +5488,22 @@ function buildScene(THREE, op) {
   const TINTES = [0xffffff, 0xf3e7d3, 0xead9c2, 0xe0e5e7, 0xf5ebd2, 0xe9d2ba, 0xd9dfd6];
   const matBajo = M(0x39424c, 0.35, 0.35);
   const CUBIERTAS = [0x7a766f, 0x8b8479, 0x6d7276, 0x98897a, 0x847f78];
+  /* sombra de contacto: el oscurecimiento suave del suelo al pie de un edificio.
+     Es una sola textura repetida, así que no cuesta casi nada y da peso. */
+  const matContacto = (function () {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d');
+    g.shadowColor = 'rgba(0,0,0,1)'; g.shadowBlur = 16; g.shadowOffsetX = 200;
+    g.fillRect(-200 + 14, 14, 100, 100);
+    return new THREE.MeshBasicMaterial({ color: 0x0c1220, map: new THREE.CanvasTexture(c),
+      transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+  })();
+  function contacto(cx, cy, w, d) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), matContacto);
+    m.rotation.x = -Math.PI / 2;
+    m.position.set(cx, 0.16, -cy);
+    add(m);
+  }
   function manzana(x, y, w, d, alt, lejos) {
     alt = Math.round(alt / 3) * 3;
     colRect(x, y, x + w, y + d, alt);
@@ -5484,6 +5535,23 @@ function buildScene(THREE, op) {
       add(c);
     }
     if (lejos) return;
+    // peto de la azotea
+    const matPeto = M(0xcbc4b6, 0.95);
+    for (const [pw, pd, px, py] of [[w + 0.5, 0.3, cx, y - 0.1], [w + 0.5, 0.3, cx, y + d + 0.1],
+      [0.3, d - 0.1, x - 0.1, cy], [0.3, d - 0.1, x + w + 0.1, cy]]) add(caja(pw, 0.9, pd, matPeto, px, py, alt + 0.4));
+    // balcones con barandilla en las dos fachadas largas
+    const matLosa = M(0xe6e1d6, 0.9), matBaranda = M(0x4a535d, 0.55, 0.3);
+    for (let z = 6; z < alt - 1.5; z += 3) {
+      for (let bx = x + 4.5; bx < x + w - 3; bx += 8) {
+        for (const [cara, lado] of [[y, -1], [y + d, 1]]) {
+          const losa = caja(3.4, 0.16, 0.9, matLosa, bx, cara + lado * 0.45, z - 0.1);
+          const bar = caja(3.4, 0.55, 0.06, matBaranda, bx, cara + lado * 0.87, z + 0.45);
+          losa.castShadow = true; bar.castShadow = false;
+          add(losa); add(bar);
+        }
+      }
+    }
+    contacto(cx, cy, w + 5, d + 5);
     // planta baja comercial y acera de la manzana
     add(caja(w + 0.12, 3.3, d + 0.12, matBajo, cx, cy, -0.1));
     add(caja(w + 0.5, 0.34, d + 0.5, M(0xd9d3c6, 0.9), cx, cy, 3.2));
@@ -7452,10 +7520,10 @@ function buildScene(THREE, op) {
     add(im);
     return im;
   };
-  const imTorso = inst(new THREE.CapsuleGeometry(0.17, 0.42, 4, 10), N);
-  const imCabeza = inst(new THREE.SphereGeometry(0.108, 12, 10), N);
-  const imPierna = inst(new THREE.CapsuleGeometry(0.082, 0.56, 3, 8), N * 2);
-  const imBrazo = inst(new THREE.CapsuleGeometry(0.058, 0.44, 3, 8), N * 2);
+  const imTorso = inst(new THREE.CapsuleGeometry(0.17, 0.42, 2, 7), N);
+  const imCabeza = inst(new THREE.SphereGeometry(0.108, 8, 6), N);
+  const imPierna = inst(new THREE.CapsuleGeometry(0.082, 0.56, 1, 5), N * 2);
+  const imBrazo = inst(new THREE.CapsuleGeometry(0.058, 0.44, 1, 5), N * 2);
   const matMancha = new THREE.MeshBasicMaterial({
     map: new THREE.CanvasTexture(TEX.mancha()), transparent: true, depthWrite: false,
     opacity: 0.8, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
@@ -7464,7 +7532,7 @@ function buildScene(THREE, op) {
     N + juegos.length, matMancha);
   imMancha.receiveShadow = false;
   imMancha.renderOrder = 1;
-  const imBalon = inst(new THREE.SphereGeometry(1, 14, 10), juegos.length);
+  const imBalon = inst(new THREE.SphereGeometry(1, 10, 8), juegos.length);
   const cAux = new THREE.Color();
   P.forEach((p, i) => {
     imTorso.setColorAt(i, cAux.setHex(p.cam));
@@ -7559,9 +7627,9 @@ function buildScene(THREE, op) {
   /* espectadores y suplentes sentados: no se mueven, van en dos piezas */
   (function () {
     const lista = sentados.concat(enBanquillo);
-    const tor = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.16, 0.3, 4, 8), blanco,
+    const tor = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.16, 0.3, 1, 6), blanco,
       lista.length);
-    const cab = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 10, 8), blanco, lista.length);
+    const cab = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 7, 5), blanco, lista.length);
     const pie = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.13, 0.42), blanco,
       lista.length);
     const d = new THREE.Object3D();
@@ -7775,7 +7843,7 @@ function buildScene(THREE, op) {
   const V = (nombre, cam, mira, fov) => ({ nombre, cam, mira, fov: fov || 42,
     cabe: cam[1] > 100 });
   const views = [
-    V('general', [116, 69, 33], [40, 2, -50], 40),
+    Object.assign(V('general', [116, 69, 33], [40, 2, -50], 40), { vert: { cam: [33, 165, 78], mira: [33, 0, -46] } }),
     V('gradas', [40, 6, -53], [38, 2.6, -26], 54),
     V('vuelo', [69, 6.5, -14], [24, 2.2, -33], 48),
     V('pistas', [-26, 44, -116], [32, 0, -66], 38),
@@ -8097,11 +8165,12 @@ function iniciarMaqueta() {
   /* La resolución interna se limita por número de píxeles y no solo por la
      densidad de pantalla: en un portátil con pantalla de alta densidad, dibujar
      a tamaño completo es lo que más pesa, mucho más que la geometría. */
-  const TOPE_PX = 4.2e6;
+  const TOPE_PX = 3.0e6;
+  const TACTIL = matchMedia('(pointer: coarse)').matches;
   // a pie se ve todo de cerca y a pantalla completa: se dibuja con menos píxeles
   let modoPie = false;
-  const escalaTope = () => window.ESCALA_FIJA || Math.min(devicePixelRatio || 1, modoPie ? 1.25 : 1.75,
-    Math.max(1, Math.sqrt((modoPie ? 2.0e6 : TOPE_PX) /
+  const escalaTope = () => window.ESCALA_FIJA || Math.min(devicePixelRatio || 1, modoPie ? 1.25 : 1.5,
+    Math.max(1, Math.sqrt((modoPie ? (TACTIL ? 1.0e6 : 2.0e6) : (TACTIL ? 1.5e6 : TOPE_PX)) /
       Math.max(1, lienzo.clientWidth * lienzo.clientHeight))));
   let escalaPx = escalaTope();
   renderer.setPixelRatio(escalaPx);
@@ -8193,7 +8262,7 @@ function iniciarMaqueta() {
   const tamSombra = window.TAM_SOMBRA || 2048;
   sol.shadow.mapSize.set(tamSombra, tamSombra);
   const sc = sol.shadow.camera;
-  sc.left = -128; sc.right = 128; sc.top = 128; sc.bottom = -128; sc.near = 1; sc.far = 760;
+  sc.left = -112; sc.right = 112; sc.top = 112; sc.bottom = -112; sc.near = 1; sc.far = 760;
   sol.shadow.bias = -0.0004;
   sol.shadow.normalBias = 0.06;
   sc.updateProjectionMatrix();
@@ -8339,6 +8408,7 @@ function iniciarMaqueta() {
   function factorAspecto(v) {
     const h = Math.max(1, lienzo.clientHeight);
     const a = lienzo.clientWidth / h;
+    if (v && v.vert && a < 0.8) return Math.max(1, 0.46 / a);
     // en vertical, la general y la del aparcamiento se abren algo más
     const fa = (a >= 1.3 ? 1 : 1 + (1.3 - a) * 0.85) * (a < 0.8 && v ? { general: 1.07, aparca: 1.2 }[v.nombre] || 1 : 1);
     if (!v || !v.cabe || window.SIN_DESVIO) return fa;
@@ -8349,8 +8419,9 @@ function iniciarMaqueta() {
   let vistaActual = null;
   function irA(v, inmediato, sinAjuste) {
     vistaActual = sinAjuste ? null : v;
-    const c = new THREE.Vector3(v.cam[0], v.cam[1], v.cam[2]);
-    const m = new THREE.Vector3(v.mira[0], v.mira[1], v.mira[2]);
+    const q = v.vert && lienzo.clientWidth < 0.8 * lienzo.clientHeight ? v.vert : v;
+    const c = new THREE.Vector3(q.cam[0], q.cam[1], q.cam[2]);
+    const m = new THREE.Vector3(q.mira[0], q.mira[1], q.mira[2]);
     const d = c.clone().sub(m);
     meta.obj.copy(m);
     meta.radioBase = d.length();
@@ -8565,7 +8636,7 @@ function iniciarMaqueta() {
     const bt = $(tour.ruta === RUTA ? 'bRuta' : 'bPres');
     bt.classList.add('on');
     bt.setAttribute('aria-pressed', 'true');
-    bt.textContent = '■ Parar';
+    bt.querySelector('span').textContent = 'Parar';
     if (!animar) alternarAnimacion(true, true);
     marcarVista(null);
     pedir();
@@ -8584,10 +8655,10 @@ function iniciarMaqueta() {
     $('subt').hidden = true;
     medirHud();
     callar();
-    for (const [id, txt] of [['bRuta', 'Recorrido'], ['bPres', '▶ Presentación']]) {
+    for (const [id, txt] of [['bRuta', 'Recorrido'], ['bPres', 'Presentación']]) {
       $(id).classList.remove('on');
       $(id).setAttribute('aria-pressed', 'false');
-      $(id).textContent = txt;
+      $(id).querySelector('span').textContent = txt;
     }
   }
   function avanzarRecorrido(ahora, dt) {
@@ -8668,7 +8739,7 @@ function iniciarMaqueta() {
   const porOrden = nodos.filter(n => n.grupo === 'etq').sort((a, b) =>
     (ORDEN.indexOf(a.el.textContent) + 1 || 99) - (ORDEN.indexOf(b.el.textContent) + 1 || 99));
   function separarEtiquetas(h) {
-    const puestas = [], techo = $('cab').offsetHeight, suelo = h - $('pie').offsetHeight;
+    const puestas = [], techo = altoCab, suelo = h - altoPie;
     for (const n of porOrden) {
       if (n.el.hidden || n.tapado) continue;
       if (!n.w) n.w = n.el.offsetWidth;
@@ -10168,7 +10239,8 @@ function iniciarMaqueta() {
     if (tour.activo) pararRecorrido();
     if (obra.activa) salirObra();
     const b = $('bPres');
-    b.textContent = 'Cargando la voz…';
+    const bt = b.querySelector('span');
+    bt.textContent = 'Cargando la voz…';
     prepararVoz().then(() => {
       alternarRecorrido(PRES);
     });
@@ -10393,6 +10465,10 @@ function iniciarMaqueta() {
   function bucle(ahora) {
     requestAnimationFrame(bucle);
     if (document.hidden) { parado = true; return; }
+    const quieta = !punteros.size && !tour.activo && !fp.activa && !pov.activa && seg.i < 0 &&
+      Math.abs(horaMeta - hora) <= 0.004 && Math.abs(meta.radio - radio) + Math.abs(meta.theta - theta) * 40 +
+      Math.abs(meta.phi - phi) * 40 + meta.obj.distanceTo(obj) + Math.abs(meta.fov - cam.fov) < 0.002;
+    if (quieta && ahora - tPrev < 31) return;
     const dtReal = Math.min(0.25, (ahora - tPrev) / 1000);
     const dts = Math.min(0.05, dtReal);
     tPrev = ahora;
@@ -10444,7 +10520,7 @@ function iniciarMaqueta() {
     renderer.render(scene, cam);
     pintarEtiquetas();
     if (pov.activa) pintarSeguimiento(); else if (trkSucio) limpiarSeguimiento();
-    ajustarCalidad(ahora);
+    if (quieta) parado = true; else ajustarCalidad(ahora);
     if (quietas > 2 && !animar) { pedido = false; quietas = 0; }
   }
 
@@ -10537,7 +10613,19 @@ function iniciarMaqueta() {
     $('bAjus').classList.toggle('on', v);
     $('bAjus').setAttribute('aria-expanded', String(v));
   }
-  $('bAjus').onclick = () => alternarAjustes($('ajustes').hidden);
+  $('bAjus').onclick = () => { alternarCapas(false); alternarAjustes($('ajustes').hidden); };
+  function alternarCapas(v) {
+    $('capas').hidden = !v;
+    $('bCapas').classList.toggle('on', v);
+    $('bCapas').setAttribute('aria-expanded', String(v));
+  }
+  $('bCapas').onclick = () => { alternarAjustes(false); alternarCapas($('capas').hidden); };
+  $('capas').addEventListener('click', e => { if (e.target.closest('#bInt, #bSeg, #bObra, #bCam')) alternarCapas(false); });
+  document.addEventListener('pointerdown', e => {
+    if (!$('capas').hidden && !e.target.closest('#capas, #bCapas')) alternarCapas(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') alternarCapas(false); });
+  $('bAyuda2').onclick = () => { alternarAjustes(false); alternarAyuda(true); };
   document.addEventListener('pointerdown', e => {
     if (!$('ajustes').hidden && !e.target.closest('#ajustes, #bAjus')) alternarAjustes(false);
   });
