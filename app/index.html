@@ -55,18 +55,24 @@ img{max-width:100%}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--on-bg);
   font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 620px at 82% 42%,#16284A 0,transparent 70%),var(--bg);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
   background:var(--bg);z-index:60}
 img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-.wrap{width:100%;max-width:1180px;margin-inline:auto;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:clamp(26px,4vw,46px)}
+/* dos columnas: a la izquierda la explicación, a la derecha el teléfono, siempre entero */
+.wrap{width:100%;max-width:1140px;min-height:100vh;margin-inline:auto;display:grid;
+  grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,84px);align-items:center;
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:22px}
+.lado{min-width:0;display:flex;flex-direction:column}
+.volver{color:var(--on-bg-soft);text-decoration:none;font:600 13.5px/1 var(--f-body);margin-bottom:12px;align-self:flex-start}
+.volver:hover{color:var(--accent)}
+.info{display:none}
 
-h1{font:800 clamp(27px,4vw,40px)/1.06 var(--f-display);margin:0;letter-spacing:-.025em;
+h1{font:800 clamp(30px,4vw,44px)/1.04 var(--f-display);margin:0;letter-spacing:-.03em;
   text-wrap:balance}
 p{margin:0}
 .eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
@@ -84,12 +90,8 @@ p{margin:0}
   color:var(--accent-ink)}
 .roles .pt{width:7px;height:7px;border-radius:2px;background:currentColor;opacity:.75}
 
-.shell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(26px,4vw,56px);
-  align-items:start;margin-top:26px}
-@media (max-width:980px){.shell{grid-template-columns:1fr}}
-
 /* ---------- panel lateral ---------- */
-.panel{background:var(--bg-2);border:1px solid var(--edge);border-radius:18px;padding:22px;
+.panel{background:var(--bg-2);border:1px solid var(--edge);border-radius:18px;padding:20px 22px;margin-top:18px;
   display:flex;flex-direction:column;gap:14px;min-width:0}
 .panel h2{font:700 21px/1.2 var(--f-display);margin:0;letter-spacing:-.015em}
 .panel .quien{font:600 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;
@@ -105,10 +107,10 @@ p{margin:0}
 
 /* ---------- teléfono ---------- */
 .movil{display:flex;flex-direction:column;gap:12px;align-items:center;justify-self:center}
-.telefono{width:342px;max-width:100%;background:#05070C;border-radius:40px;padding:11px;
+.telefono{width:356px;max-width:100%;background:#05070C;border-radius:40px;padding:11px;
   border:1px solid rgba(255,255,255,.14);
   box-shadow:0 40px 90px -40px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.05)}
-.marco{background:var(--scr);border-radius:30px;overflow:hidden;height:668px;
+.marco{background:var(--scr);border-radius:30px;overflow:hidden;height:clamp(520px,calc(100vh - 70px),730px);
   display:flex;flex-direction:column;position:relative;color:var(--scr-ink)}
 .barra{flex:0 0 auto;height:28px;display:flex;align-items:center;justify-content:space-between;
   padding:0 18px;font:600 11.5px/1 var(--f-mono);color:var(--scr-soft);background:var(--scr)}
@@ -167,10 +169,8 @@ button.fila:active{transform:scale(.985)}
 .fila .mini svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round}
 .fila .m{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
-.fila .m b{font:600 13.5px/1.3 var(--f-body);overflow:hidden;text-overflow:ellipsis;
-  white-space:nowrap}
-.fila .m span{font:400 11px/1.35 var(--f-mono);color:var(--scr-soft);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fila .m b{font:600 13.5px/1.3 var(--f-body);text-wrap:pretty}
+.fila .m span{font:400 11px/1.35 var(--f-mono);color:var(--scr-soft)}
 .fila .der{flex:0 0 auto;font:600 11px/1 var(--f-mono);color:var(--scr-soft);
   display:flex;align-items:center;gap:6px}
 .fila .cv{width:16px;height:16px;stroke:var(--scr-soft);fill:none;stroke-width:2}
@@ -216,6 +216,20 @@ button.fila:active{transform:scale(.985)}
 .barras .b u{text-decoration:none;display:flex;justify-content:space-between;
   font:600 11.5px/1 var(--f-mono);color:var(--scr-soft)}
 
+/* tarjeta de la próxima sesión y miniaturas de los clips */
+.heroe{position:relative;overflow:hidden;border-radius:18px;padding:16px;color:#fff;display:flex;flex-direction:column;
+  align-items:flex-start;background:linear-gradient(135deg,#17315F,#0C1A33)}
+.heroe .rot{color:#FFB27A}
+.heroe .gr{font:800 42px/1 var(--f-display);letter-spacing:-.03em;margin:8px 0 5px}
+.heroe .don{font:600 14px/1.3 var(--f-body)}
+.heroe .graba{display:inline-flex;align-items:center;gap:7px;margin:9px 0 14px;font:400 12.5px/1 var(--f-body);color:rgba(255,255,255,.8)}
+.heroe .graba i{width:8px;height:8px;border-radius:50%;background:#FF4B3E}
+.heroe svg{position:absolute;right:-6px;top:-22px;height:208px;transform:rotate(14deg);fill:rgba(43,108,163,.5);stroke:rgba(255,255,255,.4);stroke-width:1.6}
+.heroe .cl{background:rgba(255,255,255,.14);color:#fff;padding:10px 14px;position:relative}
+.fila.conv{padding:8px 12px 8px 8px}
+.thumb{flex:0 0 auto;width:78px;height:46px;border-radius:9px;overflow:hidden;position:relative;background:#2b6ca3}
+.thumb canvas{display:block;width:100%;height:100%}
+.thumb svg{position:absolute;right:4px;bottom:4px;width:17px;height:17px;padding:4px;border-radius:50%;background:rgba(10,18,32,.8);fill:#fff}
 .calor{display:block;width:100%;height:auto;border-radius:10px}
 a.btn{text-decoration:none}
 .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -283,7 +297,35 @@ a.btn{text-decoration:none}
   display:flex;align-items:center;gap:9px}
 .brindis .pt{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto}
 
-.pie{font-size:12.5px;color:var(--on-bg-soft);text-align:center;max-width:342px}
+.pie{font-size:12.5px;color:var(--on-bg-soft);max-width:62ch;margin-top:16px}
+
+@media (max-width:980px) and (min-width:641px){.wrap{gap:26px}.telefono{width:326px}}
+/* En el móvil no se dibuja un teléfono dentro del teléfono: la app ocupa la pantalla. */
+@media (max-width:640px){
+  html,body{height:100%;overflow:hidden}
+  .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0;
+    height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+  .lado{flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--edge)}
+  .intro .eyebrow,.intro h1,.intro .lead,.lado .pie{display:none}
+  .volver{margin:0;font-size:22px;padding:6px 6px 8px;color:var(--on-bg)} .volver span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .roles{margin:0;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
+  .roles::-webkit-scrollbar{display:none}
+  .roles button{flex:0 0 auto;padding:9px 12px;font-size:12.5px} .roles .pt{display:none}
+  .info{display:grid;place-items:center;flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--edge);
+    background:var(--bg-2);color:var(--on-bg);font:700 15px/1 Georgia,serif;font-style:italic}
+  .info[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
+  .panel{display:none;position:fixed;z-index:70;left:10px;right:10px;top:calc(60px + env(safe-area-inset-top,0px));margin:0;
+    box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  .panel.ver{display:flex}
+  .movil{flex:1 1 auto;min-height:0;width:100%;align-items:stretch}
+  .telefono{width:100%;height:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+  .marco{height:100%;border-radius:0}
+  .barra{display:none}
+  .hoja{padding:16px 16px 22px}
+  .tabs button{padding:10px 2px 12px;font-size:11px}
+  .reproductor canvas{height:200px}
+  #brindis{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
 
 @media (prefers-reduced-motion:reduce){
   .esqueleto{animation:none}
@@ -292,18 +334,20 @@ a.btn{text-decoration:none}
 </style>
 
 <div class="wrap">
-  <header class="intro">
-    <p class="eyebrow">Prototipo funcional</p>
-    <h1>App TPL</h1>
-    <p class="lead">La herramienta de trabajo del club. Elige un perfil y muévete por ella: las
-      pantallas responden, los clips se reproducen y lo que haces en un perfil se nota en los
-      demás. No hay servidor detrás; todo ocurre en esta página.</p>
-  </header>
-
-  <div class="roles" id="roles" role="group" aria-label="Perfil"></div>
-
-  <div class="shell">
+  <div class="lado">
+    <header class="intro">
+      <a class="volver" href="../">‹ <span>Volver a la web</span></a>
+      <p class="eyebrow">Prototipo funcional</p>
+      <h1>App TPL</h1>
+      <p class="lead">La herramienta de trabajo del club. Elige un perfil y muévete por ella: los clips
+        se reproducen y lo que haces en un perfil se nota en los demás.</p>
+    </header>
+    <div class="roles" id="roles" role="group" aria-label="Perfil"></div>
+    <button class="info" id="info" type="button" aria-expanded="false" aria-controls="lateral" aria-label="Qué ve este perfil">i</button>
     <aside class="panel" id="lateral"></aside>
+    <p class="pie">Prototipo del proyecto Tres Pistas Lab. Los datos son de ejemplo y no se guarda ni se
+      envía nada.</p>
+  </div>
 
     <div class="movil">
       <div class="telefono">
@@ -338,10 +382,7 @@ a.btn{text-decoration:none}
           <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones"></nav>
         </div>
       </div>
-      <p class="pie">Prototipo de interfaz del proyecto Tres Pistas Lab. Los datos son de
-        ejemplo y no se guarda ni se envía nada.</p>
     </div>
-  </div>
 </div>
 
 <div id="brindis" aria-live="polite"></div>
@@ -403,52 +444,59 @@ var JUGADAS = {
   },
 
   bloqueo: {
-    deporte: 'futsal', dur: 6.5,
-    titulo: 'Bloqueo directo por el centro',
-    resumen: 'Bloqueo del pívot sobre el defensor del cierre y continuación a la espalda. '
-           + 'Se revisa el momento en que se suelta el pase.',
+    deporte: 'balonmano', dur: 6.5,
+    titulo: 'Bloqueo del pivote por el centro',
+    resumen: 'El pivote bloquea al defensor del centro y el central entra por el hueco. '
+           + 'Se revisa el momento en que se suelta el pase interior.',
     jugadores: [
-      { eq: 'propio', num: 10, foco: true, ruta: [r(0, 14, 10), r(1.6, 17, 10), r(3.2, 22, 8.5), r(4.6, 26, 8), r(6.5, 29, 9)] },
-      { eq: 'propio', num: 9, ruta: [r(0, 26, 10), r(1.6, 24, 10), r(2.8, 23, 10), r(4.4, 27, 13), r(6.5, 31, 12)] },
-      { eq: 'propio', num: 7, ruta: [r(0, 20, 3.5), r(3, 24, 3.5), r(6.5, 30, 4.5)] },
-      { eq: 'propio', num: 4, ruta: [r(0, 20, 16.5), r(3, 24, 16.5), r(6.5, 30, 15.5)] },
-      { eq: 'propio', num: 1, ruta: [r(0, 4, 10), r(6.5, 6, 10)] },
-      { eq: 'rival', num: 5, ruta: [r(0, 18, 10), r(1.6, 20, 10), r(3.2, 23, 10.6), r(6.5, 26, 11)] },
-      { eq: 'rival', num: 6, ruta: [r(0, 29, 10), r(2.6, 27, 10), r(4.4, 27, 11.5), r(6.5, 30, 11)] },
-      { eq: 'rival', num: 8, ruta: [r(0, 24, 4), r(3, 27, 5), r(6.5, 31, 6)] },
-      { eq: 'rival', num: 3, ruta: [r(0, 24, 16), r(3, 27, 15), r(6.5, 31, 14)] },
-      { eq: 'rival', num: 1, ruta: [r(0, 37, 10), r(6.5, 36, 10.5)] }
+      { eq: 'propio', num: 4, foco: true, ruta: [r(0, 26, 10), r(1.6, 28, 9.6), r(3, 30, 8.4), r(4.4, 31.4, 7.8), r(6.5, 32, 7.6)] },
+      { eq: 'propio', num: 3, ruta: [r(0, 33, 12.4), r(1.6, 32.6, 11.4), r(2.8, 32, 9.9), r(4.4, 32.4, 10.2), r(5.4, 34, 10.2), r(6.5, 35, 10.1)] },
+      { eq: 'propio', num: 7, ruta: [r(0, 27.5, 4.6), r(2, 28.6, 5), r(4, 29.4, 5.4), r(6.5, 30, 5.6)] },
+      { eq: 'propio', num: 5, ruta: [r(0, 27.5, 15.6), r(3, 28.8, 15), r(6.5, 29.4, 14.6)] },
+      { eq: 'propio', num: 11, ruta: [r(0, 34.5, 1.4), r(6.5, 35.4, 1.6)] },
+      { eq: 'propio', num: 9, ruta: [r(0, 34.5, 18.6), r(6.5, 35.4, 18.4)] },
+      { eq: 'propio', num: 1, ruta: [r(0, 3, 10), r(6.5, 4.5, 10)] },
+      { eq: 'rival', num: 2, ruta: [r(0, 36.4, 3.2), r(6.5, 36.6, 3.6)] },
+      { eq: 'rival', num: 8, ruta: [r(0, 33.6, 5.6), r(2, 32.6, 5.6), r(4, 32.8, 6.4), r(6.5, 33.6, 7)] },
+      { eq: 'rival', num: 13, ruta: [r(0, 33, 8.8), r(1.6, 32, 9), r(2.8, 31.6, 9), r(4.2, 32.6, 8.4), r(6.5, 33.4, 8.6)] },
+      { eq: 'rival', num: 15, ruta: [r(0, 33, 11.4), r(2.8, 32.8, 11.4), r(5, 33.6, 11.6), r(6.5, 34, 11.4)] },
+      { eq: 'rival', num: 10, ruta: [r(0, 33.6, 14.4), r(3, 32.8, 14), r(6.5, 33.6, 13.4)] },
+      { eq: 'rival', num: 6, ruta: [r(0, 36.4, 16.8), r(6.5, 36.6, 16.4)] },
+      { eq: 'rival', num: 1, ruta: [r(0, 39.2, 10), r(4.6, 39.1, 9.4), r(6, 38.8, 10.2), r(6.5, 38.8, 10.8)] }
     ],
-    balon: [r(0, 14, 10), r(1.6, 17, 10), r(3.2, 22, 8.5), r(4.3, 25, 8.2), r(4.9, 27, 12.6), r(6.1, 31, 12), r(6.5, 37, 10.5)],
+    balon: [r(0, 27.5, 4.8), r(0.9, 27, 9.8), r(1.6, 28, 9.6), r(3, 30, 8.4), r(4.3, 31.3, 7.9), r(5, 33.4, 10.1), r(5.7, 34.4, 10.2), r(6.2, 40.4, 8.9), r(6.5, 40.6, 8.8)],
     marcas: [
-      { t: 2.9, txt: 'Bloqueo' },
-      { t: 4.6, txt: 'Pase a la espalda' },
-      { t: 6.2, txt: 'Remate' }
+      { t: 2.8, txt: 'Bloqueo' },
+      { t: 4.4, txt: 'Pase interior' },
+      { t: 5.8, txt: 'Lanzamiento' }
     ]
   },
 
-  transicion: {
-    deporte: 'baloncesto', dur: 6,
-    titulo: 'Transición tras rebote',
-    resumen: 'Rebote defensivo, primer pase y carrera de los exteriores por las bandas. '
-           + 'Se cronometra el tiempo hasta el tiro.',
+  superioridad: {
+    deporte: 'balonmano', dur: 6.5,
+    titulo: 'Salida de 6 contra 5',
+    resumen: 'El rival tiene un jugador excluido. El balón va de lado a lado hasta que el '
+           + 'extremo se queda solo. Se cuenta el número de pases antes de lanzar.',
     jugadores: [
-      { eq: 'propio', num: 4, foco: true, ruta: [r(0, 5, 7.5), r(1, 7, 7.5), r(2.6, 13, 7), r(4, 19, 7), r(6, 22, 7.5)] },
-      { eq: 'propio', num: 8, ruta: [r(0, 7, 3), r(1.6, 12, 2), r(3.4, 20, 2), r(4.8, 24, 3.6), r(6, 25.5, 5.5)] },
-      { eq: 'propio', num: 11, ruta: [r(0, 7, 12), r(1.6, 12, 13), r(3.4, 20, 13), r(4.8, 24, 11.4), r(6, 25, 9.5)] },
-      { eq: 'propio', num: 6, ruta: [r(0, 4, 9), r(2, 8, 9), r(4, 15, 9), r(6, 20, 10)] },
-      { eq: 'propio', num: 12, ruta: [r(0, 3.5, 6), r(2.5, 9, 5.5), r(5, 17, 5), r(6, 20, 5)] },
-      { eq: 'rival', num: 7, ruta: [r(0, 6, 8.5), r(1.6, 10, 8.5), r(3.6, 18, 8), r(6, 23, 8.5)] },
-      { eq: 'rival', num: 9, ruta: [r(0, 8, 5), r(2, 12, 4.5), r(4.4, 21, 4.5), r(6, 24.5, 5)] },
-      { eq: 'rival', num: 2, ruta: [r(0, 8, 11), r(2, 12, 11.5), r(4.4, 21, 11), r(6, 24, 10)] },
-      { eq: 'rival', num: 13, ruta: [r(0, 5, 10.5), r(2.6, 11, 10.5), r(5, 19, 11), r(6, 22, 11.5)] },
-      { eq: 'rival', num: 5, ruta: [r(0, 4.5, 4.5), r(3, 10, 4), r(6, 19, 4)] }
+      { eq: 'propio', num: 9, foco: true, ruta: [r(0, 33, 18.6), r(3.4, 33.6, 18.6), r(4.6, 35, 17.6), r(5.6, 36.2, 15.4), r(6.5, 36.6, 14.8)] },
+      { eq: 'propio', num: 11, ruta: [r(0, 34, 1.4), r(6.5, 35, 1.8)] },
+      { eq: 'propio', num: 7, ruta: [r(0, 28, 4.6), r(1, 29.6, 5), r(3, 28.6, 5), r(6.5, 29, 5.4)] },
+      { eq: 'propio', num: 4, ruta: [r(0, 27, 10), r(1.8, 29.6, 9.6), r(4, 28.6, 9.8), r(6.5, 29, 10)] },
+      { eq: 'propio', num: 5, ruta: [r(0, 28, 15.4), r(2.6, 30, 14.6), r(3.4, 31, 14.2), r(6.5, 30.4, 14.4)] },
+      { eq: 'propio', num: 3, ruta: [r(0, 33.4, 8.6), r(3, 33.4, 11), r(6.5, 33.8, 11.2)] },
+      { eq: 'propio', num: 1, ruta: [r(0, 3, 10), r(6.5, 5, 10)] },
+      { eq: 'rival', num: 2, ruta: [r(0, 35.6, 4), r(3, 34.6, 5.6), r(6.5, 34.6, 7)] },
+      { eq: 'rival', num: 8, ruta: [r(0, 33.4, 7), r(3, 33.4, 8.8), r(6.5, 33.8, 9.6)] },
+      { eq: 'rival', num: 13, ruta: [r(0, 32.8, 10), r(3, 33, 11.8), r(6.5, 33.8, 12.2)] },
+      { eq: 'rival', num: 10, ruta: [r(0, 33.4, 13), r(2.8, 32.2, 14), r(6.5, 33.4, 14)] },
+      { eq: 'rival', num: 6, ruta: [r(0, 35.6, 16), r(3.2, 33.6, 15.2), r(4.8, 34.8, 16), r(6.5, 35.4, 15.4)] },
+      { eq: 'rival', num: 1, ruta: [r(0, 39.2, 9.4), r(4.6, 39, 11), r(6.5, 38.8, 11.4)] }
     ],
-    balon: [r(0, 5.4, 7.5), r(1, 7, 7.5), r(2.2, 11, 3), r(3.4, 20, 2), r(4.8, 24, 3.6), r(5.5, 26.4, 7.5), r(6, 26.4, 7.5)],
+    balon: [r(0, 28, 4.8), r(1, 29.6, 5), r(1.5, 28.8, 9.6), r(2.1, 29.7, 9.7), r(2.7, 30, 14.5), r(3.5, 31, 14.3), r(4.2, 34.6, 17.9), r(5.6, 36.2, 15.4), r(6.1, 40.4, 8.8), r(6.5, 40.6, 8.7)],
     marcas: [
-      { t: 1.0, txt: 'Rebote' },
-      { t: 2.3, txt: 'Primer pase' },
-      { t: 5.4, txt: 'Tiro' }
+      { t: 1.6, txt: 'Circulación' },
+      { t: 4.2, txt: 'El extremo, solo' },
+      { t: 5.7, txt: 'Lanzamiento' }
     ]
   }
 };
@@ -528,10 +576,11 @@ function dibujarJugada(lienzo, jug, t, opt) {
 
   var X = function (m) { return mx + m * esc; };
   var Y = function (m) { return my + m * esc; };
-  var rad = Math.max(6, esc * 0.42);
+  var rad = opt.mini ? 2.3 : Math.max(6, esc * 0.42);
 
   // estelas de los últimos instantes
   jug.jugadores.forEach(function (j) {
+    if (opt.mini && !j.foco) return;
     g.strokeStyle = j.eq === 'propio'
       ? (j.foco ? 'rgba(255,190,120,.95)' : 'rgba(255,160,90,.42)')
       : 'rgba(170,205,245,.34)';
@@ -549,13 +598,14 @@ function dibujarJugada(lienzo, jug, t, opt) {
   jug.jugadores.forEach(function (j) {
     var p = posEn(j.ruta, t);
     var cx = X(p[0]), cy = Y(p[1]);
-    if (j.foco) {
+    if (j.foco && !opt.mini) {
       g.beginPath(); g.arc(cx, cy, rad + 5, 0, 6.2832);
       g.strokeStyle = '#FFD9B8'; g.lineWidth = 2.4; g.stroke();
     }
     g.beginPath(); g.arc(cx, cy, rad, 0, 6.2832);
     g.fillStyle = j.eq === 'propio' ? '#E06010' : '#1F4E79';
     g.fill();
+    if (opt.mini) return;
     g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6; g.stroke();
     g.fillStyle = '#fff';
     g.font = '600 ' + Math.round(rad * 1.05) + 'px ui-monospace, Menlo, monospace';
@@ -565,7 +615,7 @@ function dibujarJugada(lienzo, jug, t, opt) {
 
   // balón
   var b = posEn(jug.balon, t);
-  g.beginPath(); g.arc(X(b[0]), Y(b[1]), Math.max(3.5, rad * 0.45), 0, 6.2832);
+  g.beginPath(); g.arc(X(b[0]), Y(b[1]), opt.mini ? 1.7 : Math.max(3.5, rad * 0.45), 0, 6.2832);
   g.fillStyle = '#FFE08A'; g.fill();
   g.strokeStyle = '#6B4A12'; g.lineWidth = 1.2; g.stroke();
 
@@ -618,66 +668,95 @@ var EQUIPO = [
   { id: 'sr', num: 6, nom: 'Saúl Reina', pos: 'Pivote' }
 ];
 
-var ACCIONES = ['Defensa', 'Transición', 'Ataque posicional', 'Contragolpe', 'Superioridad',
-  'Balón parado'];
+var ACCIONES = ['Defensa', 'Repliegue', 'Ataque posicional', 'Contragolpe', 'Superioridad',
+  'Golpe franco'];
 
 var ESTADO = {
   perfil: 'jugador',
   yo: 'mr',
   consent: { mr: true, po: true, ag: true, hs: true, nb: false, ja: true, ec: true,
              dm: true, sr: true },
+  /* Hoy es jueves 12 de noviembre de 2026. */
   clips: [
     { id: 'c1', jugada: 'repliegue', equipo: 'Cadete masculino',
-      sesion: 'Martes 4 · 18:00', jugadores: ['mr', 'po'], accion: 'Defensa',
-      etiquetas: ['Defensa', 'Transición'], autor: 'Lucía Mena',
-      coment: 'Marcos, mira el segundo 3: sales al contragolpe pero no miras atrás. '
+      sesion: 'Martes 10 · 18:00', jugadores: ['mr', 'po'], accion: 'Repliegue',
+      etiquetas: ['Defensa', 'Repliegue'], autor: 'Lucía Mena',
+      coment: 'Marcos, mira el segundo 3: vuelves corriendo pero no miras atrás. '
             + 'Si giras la cabeza antes de correr, llegas a la línea de 6 un segundo antes.',
       publicado: true, nuevo: true },
     { id: 'c2', jugada: 'bloqueo', equipo: 'Cadete masculino',
-      sesion: 'Martes 4 · 18:00', jugadores: ['po', 'hs'], accion: 'Ataque posicional',
+      sesion: 'Martes 10 · 18:00', jugadores: ['po', 'hs'], accion: 'Ataque posicional',
       etiquetas: ['Ataque posicional'], autor: 'Lucía Mena',
       coment: 'El bloqueo llega tarde. Pablo tiene que entrar cuando Hugo ya ha fijado al '
-            + 'defensor, no después.',
+            + 'defensor, no antes.',
       publicado: true, nuevo: true },
-    { id: 'c3', jugada: 'transicion', equipo: 'Cadete masculino',
-      sesion: 'Jueves 30 · 18:00', jugadores: ['mr', 'ag'], accion: 'Contragolpe',
-      etiquetas: ['Contragolpe', 'Transición'], autor: 'Lucía Mena',
-      coment: 'Esta sí. Primer pase a la banda y los dos exteriores abiertos. Repetidlo.',
+    { id: 'c3', jugada: 'superioridad', equipo: 'Cadete masculino',
+      sesion: 'Jueves 5 · 18:00', jugadores: ['mr', 'ag'], accion: 'Superioridad',
+      etiquetas: ['Superioridad'], autor: 'Lucía Mena',
+      coment: 'Esta sí. Movéis el balón rápido hasta que Adrián se queda solo en el extremo. '
+            + 'Repetidlo.',
       publicado: true, nuevo: false },
     { id: 'c4', jugada: 'repliegue', equipo: 'Cadete masculino',
-      sesion: 'Jueves 30 · 18:00', jugadores: ['nb'], accion: 'Defensa',
+      sesion: 'Jueves 5 · 18:00', jugadores: ['nb'], accion: 'Defensa',
       etiquetas: ['Defensa'], autor: 'Lucía Mena',
       coment: 'Ajuste del lateral derecho en el repliegue.',
       publicado: true, nuevo: false }
   ],
   cola: [
-    { id: 'g1', sesion: 'Lunes 10 · 18:00', equipo: 'Cadete masculino', pista: 'Pista 1',
-      dur: '1 h 32 min', estado: 'pendiente' },
-    { id: 'g2', sesion: 'Lunes 10 · 19:45', equipo: 'Infantil femenino', pista: 'Pista 2',
-      dur: '1 h 05 min', estado: 'pendiente' },
-    { id: 'g3', sesion: 'Domingo 9 · 11:00', equipo: 'Cadete masculino', pista: 'Pista 2',
-      dur: '58 min', estado: 'etiquetando' }
+    { id: 'g1', sesion: 'Miércoles 11 · 19:00', equipo: 'Cadete masculino', pista: 'Pista 2',
+      dur: '58 min', estado: 'pendiente', cadete: true },
+    { id: 'g2', sesion: 'Miércoles 11 · 17:00', equipo: 'Infantil femenino', pista: 'Pista 1',
+      dur: '1 h 02 min', estado: 'pendiente' },
+    { id: 'g3', sesion: 'Miércoles 11 · 20:00', equipo: 'Juvenil de fútbol sala', pista: 'Pista 2',
+      dur: '1 h 05 min', estado: 'etiquetando' }
   ],
   reservas: {},            // 'dia-hora' -> true cuando el entrenador la coge
   saldo: 15,               // euros: lo que dejó la tarjeta «Trae a un compañero»
   regalo: false,           // ya se canjeó la tarjeta regalo de la demostración
   alquileres: [],          // pistas sueltas reservadas desde la app
-  alq: { dia: 'Sáb 15', hora: '10:00', pista: 'Pista 2', graba: true },
-  avisos: [
-    { t: 'Dos clips nuevos de la sesión del martes', m: 'hace 2 h', leido: false },
-    { t: 'Lucía ha comentado tu ficha de la semana', m: 'ayer', leido: false },
-    { t: 'Recordatorio: entrenamiento el jueves a las 18:00', m: 'ayer', leido: true }
-  ],
+  alq: { dia: 'Sáb 14', hora: '10:00', pista: 'Pista 2', graba: true },
+  avisos: {
+    jugador: [
+      { t: 'Un clip nuevo de la sesión del martes', m: 'ayer, 12:30', leido: false },
+      { t: 'Lucía ha comentado tu ficha de la semana', m: 'ayer', leido: false },
+      { t: 'Recordatorio: hoy entrenas a las 18:00', m: 'hoy, 9:00', leido: true }
+    ],
+    familia: [
+      { t: 'Marcos tiene un clip nuevo del martes', m: 'ayer, 12:30', leido: false },
+      { t: 'Recibo de noviembre pagado', m: '2 de noviembre', leido: true }
+    ],
+    entrenador: [
+      { t: 'Clips del martes publicados para tu equipo', m: 'ayer, 12:30', leido: false },
+      { t: 'Falta el consentimiento de Nicolás Bravo', m: 'lunes', leido: true }
+    ],
+    club: [
+      { t: 'Un consentimiento sin firmar: Nicolás Bravo', m: 'lunes', leido: false },
+      { t: 'Factura de noviembre disponible', m: '2 de noviembre', leido: true }
+    ],
+    tpl: [
+      { t: 'Tres grabaciones de ayer en la cola', m: 'hoy, 9:00', leido: false },
+      { t: 'Pista 1: las dos cámaras funcionan', m: 'hoy, 8:55', leido: true }
+    ]
+  },
   facturas: [
-    { id: 'F-2026-031', con: 'Noviembre · Plan 2', imp: '605,00 €', est: 'Pagada' },
-    { id: 'F-2026-022', con: 'Octubre · Plan 2', imp: '605,00 €', est: 'Pagada' },
-    { id: 'F-2026-014', con: 'Septiembre · Plan 2', imp: '605,00 €', est: 'Pagada' }
+    { id: 'F-2026-031', con: 'Noviembre · Plan 4', imp: '1.331,00 €', est: 'Pagada' },
+    { id: 'F-2026-022', con: 'Octubre · Plan 4', imp: '1.331,00 €', est: 'Pagada' },
+    { id: 'F-2026-014', con: 'Septiembre · Plan 4', imp: '1.331,00 €', est: 'Pagada' }
+  ],
+  recibos: [
+    { id: 'A-2026-118', con: 'Noviembre · App para familias', imp: '24,20 €' },
+    { id: 'A-2026-084', con: 'Octubre · App para familias', imp: '24,20 €' },
+    { id: 'A-2026-051', con: 'Septiembre · App para familias', imp: '24,20 €' }
   ]
 };
 
+/* Pista 1, de lunes (0) a viernes (4). El club tiene cuatro horas a la semana:
+   infantil femenino, lunes y miércoles; cadete masculino, martes y jueves. */
 var OCUPADO = {
-  '0-16': 'Infantil fem.', '0-19': 'Cadete masc.', '1-17': 'Alevín',
-  '2-16': 'Juvenil', '2-20': 'Sénior', '3-19': 'Cadete fem.', '4-18': 'Infantil masc.'
+  '0-17': 'Infantil fem.', '2-17': 'Infantil fem.', '1-18': 'Cadete masc.', '3-18': 'Cadete masc.',
+  '0-16': 'Alevín', '0-18': 'Juvenil', '0-19': 'Sénior', '1-16': 'Alevín', '1-19': 'Cadete fem.',
+  '1-20': 'Sénior', '2-18': 'Juvenil', '2-19': 'Sénior', '3-19': 'Cadete fem.', '3-20': 'Sénior',
+  '4-18': 'Infantil masc.', '4-19': 'Juvenil'
 };
 
 var PERFILES = {
@@ -699,7 +778,7 @@ var PERFILES = {
          + 'retira, los clips de Marcos dejan de verse al instante, también para el club.',
     puede: ['Ver los vídeos de su hijo y el comentario del técnico',
             'Dar o retirar el consentimiento de imagen cuando quiera',
-            'Consultar los pagos, el saldo y canjear una tarjeta regalo'],
+            'Consultar los recibos, el saldo y canjear una tarjeta regalo'],
     tabs: [['inicio', 'Inicio', 'casa'], ['clips', 'Clips', 'play'],
            ['permisos', 'Permisos', 'llave'], ['pagos', 'Pagos', 'euro']]
   },
@@ -715,7 +794,7 @@ var PERFILES = {
            ['reservas', 'Reservas', 'cal'], ['informes', 'Informes', 'doc']]
   },
   club: {
-    nom: 'CD Teatinos', sub: 'Plan 2 · 2 equipos', ini: 'CT',
+    nom: 'CD Teatinos Balonmano', sub: 'Plan 4 · 2 equipos', ini: 'CT',
     titulo: 'Club', quien: 'Coordinación del club',
     texto: 'Controla el contrato y el papeleo: qué plan tiene, cuántas horas lleva '
          + 'consumidas, qué consentimientos faltan y qué facturas hay.',
@@ -797,12 +876,13 @@ var PERFILES = {
 
   /* ------------------------------------------------------------- piezas */
   function fila(o) {
-    return '<button class="fila" type="button"' +
+    return '<button class="fila' + (o.thumb ? ' conv' : '') + '" type="button"' +
       (o.ir ? ' data-ir="' + o.ir + '"' : '') +
       (o.arg ? ' data-arg="' + esc(o.arg) + '"' : '') +
       (o.acc ? ' data-acc="' + o.acc + '"' : '') + '>' +
+      (o.thumb ? '<span class="thumb"><canvas data-thumb="' + o.thumb + '"></canvas>' + ic('play') + '</span>' :
       '<span class="mini"' + (o.color ? ' style="background:' + o.color + '"' : '') + '>' +
-      (o.icono ? ic(o.icono) : esc(o.texto || '')) + '</span>' +
+      (o.icono ? ic(o.icono) : esc(o.texto || '')) + '</span>') +
       '<span class="m"><b>' + esc(o.tit) + '</b><span>' + esc(o.meta) + '</span></span>' +
       '<span class="der">' + (o.der || '') +
       (o.ir ? '<svg class="cv" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>' : '') +
@@ -849,7 +929,8 @@ var PERFILES = {
       return fila({
         tit: JUGADAS[c.jugada].titulo,
         meta: c.sesion + ' · ' + nombres(c.jugadores),
-        icono: ve ? 'play' : 'cand',
+        icono: 'cand',
+        thumb: ve ? c.jugada : '',
         color: ve ? '' : 'var(--warn)',
         der: der,
         ir: ve ? 'clip' : '',
@@ -867,23 +948,23 @@ var PERFILES = {
       return c.jugadores.indexOf(ESTADO.yo) >= 0 && visible(c);
     });
     var nuevos = mios.filter(function (c) { return c.nuevo; }).length;
-    return tit('Hola, ' + PERFILES[ESTADO.perfil].nom.split(' ')[0]) +
-      caja('<span class="rot">Próxima sesión</span>' +
-        '<div style="display:flex;align-items:baseline;gap:8px">' +
-        '<b style="font:800 23px/1 var(--f-display)">Jueves 13</b>' +
-        '<span class="sub">18:00 · Pista 1</span></div>' +
-        '<span class="sub">Cadete masculino · con grabación</span>' +
-        '<a class="btn sec ancho" href="../maqueta/#apie" target="_blank" rel="noopener">' +
-        ic('casa') + 'Ver la pista en 3D</a>') +
-      caja('<span class="rot">Tu vídeo</span>' +
+    var fam = ESTADO.perfil === 'familia';
+    return tit('Hola, ' + PERFILES[ESTADO.perfil].nom.split(' ')[0], 'Jueves 12 de noviembre') +
+      '<section class="heroe"><span class="rot">' + (fam ? 'Hoy entrena Marcos' : 'Hoy entrenas') + '</span>' +
+        '<b class="gr">18:00</b><span class="don">Pista 1 · Cadete masculino</span>' +
+        '<span class="graba"><i></i>Se graba con dos cámaras</span>' +
+        '<svg viewBox="0 0 80 160" aria-hidden="true"><path d="M2 2h76v156H2zM2 80h76M16 2a24 24 0 0048 0M16 158a24 24 0 0148 0"/>' +
+        '<circle cx="40" cy="80" r="11"/></svg>' +
+        '<a class="btn cl" href="../maqueta/#apie" target="_blank" rel="noopener">Ver la pista en 3D</a></section>' +
+      caja('<span class="rot">' + (fam ? 'Su vídeo' : 'Tu vídeo') + '</span>' +
         '<div style="display:flex;align-items:center;gap:12px">' +
         '<b style="font:800 30px/1 var(--f-display)" data-num="' + nuevos + '">0</b>' +
         '<span class="sub">' + (nuevos === 1 ? 'clip nuevo esperándote' : 'clips nuevos '
         + 'esperándote') + ' de la sesión del martes</span></div>' +
-        '<button class="btn ancho" type="button" data-tab="clips">Ver mis clips</button>') +
+        '<button class="btn ancho" type="button" data-tab="clips">' + (fam ? 'Ver sus clips' : 'Ver mis clips') + '</button>') +
       '<p class="rot" style="margin-top:4px">Lo último</p>' +
       mios.slice(0, 2).map(function (c) {
-        return fila({ tit: JUGADAS[c.jugada].titulo, meta: c.sesion, icono: 'play',
+        return fila({ tit: JUGADAS[c.jugada].titulo, meta: c.sesion, thumb: c.jugada,
           ir: 'clip', arg: c.id, der: c.nuevo ? pill('nuevo', 'acc') : '' });
       }).join('');
   };
@@ -926,10 +1007,9 @@ var PERFILES = {
   };
 
   P.agenda = function () {
-    var dias = [['Lunes 10', 'Libre', ''], ['Martes 11', '18:00 · Pista 1', 'Con grabación'],
-      ['Miércoles 12', 'Libre', ''], ['Jueves 13', '18:00 · Pista 1', 'Con grabación'],
-      ['Viernes 14', '19:30 · Pista 2', 'Partido · con grabación'],
-      ['Sábado 15', 'Libre', '']];
+    var dias = [['Lunes 9', 'Libre', ''], ['Martes 10', '18:00 · Pista 1 · entrenamiento', 1],
+      ['Miércoles 11', '19:00 · Pista 2 · partido', 1], ['Jueves 12 · hoy', '18:00 · Pista 1 · entrenamiento', 1],
+      ['Viernes 13', 'Libre', ''], ['Sábado 14', 'Libre', '']];
     return tit('Agenda', 'Lo que tienes esta semana.') +
       ESTADO.alquileres.map(function (q) {
         return fila({ tit: q.dia + ' · ' + q.hora, meta: q.pista + ' · alquiler',
@@ -975,9 +1055,9 @@ var PERFILES = {
   };
 
   P.pagos = function () {
-    return tit('Pagos', 'Cuota de la app para familias · 20 €/mes') +
-      ESTADO.facturas.map(function (f) {
-        return fila({ tit: f.con, meta: f.id, icono: 'doc', der: pill(f.est, 'ok') });
+    return tit('Pagos', 'App para familias · 20 €/mes + IVA') +
+      ESTADO.recibos.map(function (f) {
+        return fila({ tit: f.con, meta: f.id + ' · pagado', icono: 'doc', der: '<span>' + esc(f.imp) + '</span>' });
       }).join('') +
       caja('<span class="rot">Saldo y regalos</span>' +
         '<div style="display:flex;align-items:baseline;gap:8px">' +
@@ -1029,16 +1109,16 @@ var PERFILES = {
     });
     h += '</div>';
     var mias = Object.keys(ESTADO.reservas).length;
-    return tit('Reservas', 'Pista 1 · semana del 10 al 14') +
+    return tit('Reservas', 'Pista 1 · semana del 9 al 13') +
       caja(h + '<p class="sub">Toca una hora libre para reservarla.</p>') +
       caja('<span class="rot">Tu plan</span>' +
-        '<p class="sub">Plan 2 · 2 h a la semana. Llevas <b>' + mias + '</b> reservadas de '
-        + 'esta semana.</p>');
+        '<p class="sub">Plan 4 · 4 h a la semana, ya repartidas entre tus dos equipos. Horas '
+        + 'sueltas reservadas aparte: <b>' + mias + '</b>.</p>');
   };
 
   P.informes = function () {
-    var inf = [['Informe quincenal · 1ª quincena noviembre', 'Cadete masculino', 'Listo'],
-      ['Informe quincenal · 2ª quincena octubre', 'Cadete masculino', 'Listo'],
+    var inf = [['Informe semanal · 9 al 15 de noviembre', 'Cadete masculino', 'En curso'],
+      ['Informe semanal · 2 al 8 de noviembre', 'Cadete masculino', 'Listo'],
       ['Informe individual · Marcos Rivas', 'Noviembre', 'Listo'],
       ['Informe individual · Pablo Ortiz', 'Noviembre', 'En curso']];
     return tit('Informes', 'Los que genera el analista para tu equipo.') +
@@ -1050,13 +1130,14 @@ var PERFILES = {
 
   P.resumen = function () {
     var firmados = EQUIPO.filter(function (j) { return ESTADO.consent[j.id]; }).length;
-    return tit('CD Teatinos', 'Plan 2 · septiembre a junio') +
-      caja(cifras([[2, 'equipos', ''], [8, 'h usadas', ''], [2, 'pendientes', '']])) +
+    var faltan = EQUIPO.length - firmados;
+    return tit('Resumen', 'Plan 4 · de septiembre a junio') +
+      caja(cifras([[2, 'equipos', ''], [7, 'h usadas en noviembre', ''], [faltan, faltan === 1 ? 'permiso pendiente' : 'permisos pendientes', '']])) +
       caja('<span class="rot">Consumo del mes</span>' +
-        barras([['Horas de pista', 80, '8 de 10 h'],
-                ['Informes individuales', 60, '3 de 5'],
+        barras([['Horas de pista', 44, '7 de 16 h'],
                 ['Consentimientos', Math.round(firmados / EQUIPO.length * 100),
                  firmados + '/' + EQUIPO.length]])) +
+      fila({ tit: 'Informes individuales', meta: '3 este mes · sin límite en tu plan', icono: 'doc' }) +
       fila({ tit: 'Ver consentimientos', meta: 'Estado jugador por jugador', icono: 'llave',
         ir: 'tab:permisos' });
   };
@@ -1070,7 +1151,7 @@ var PERFILES = {
   };
 
   P.facturas = function () {
-    return tit('Facturas', 'Plan 2 · 500 €/mes + IVA') +
+    return tit('Facturas', 'Plan 4 · 1.100 €/mes + IVA') +
       ESTADO.facturas.map(function (f) {
         return fila({ tit: f.id, meta: f.con, icono: 'doc',
           der: '<span>' + esc(f.imp) + '</span>' });
@@ -1081,7 +1162,7 @@ var PERFILES = {
 
   P.cola = function () {
     var pend = ESTADO.cola.filter(function (g) { return g.estado !== 'publicado'; });
-    return tit('Cola de grabaciones', 'Lo de ayer por la tarde, listo para etiquetar.') +
+    return tit('Cola de grabaciones', 'Lo de ayer por la tarde. Se publica hoy, antes de 24 horas.') +
       (pend.length ? pend.map(function (g) {
         return fila({ tit: g.sesion, meta: g.equipo + ' · ' + g.pista + ' · ' + g.dur,
           icono: 'reloj', ir: 'etiquetar', arg: g.id,
@@ -1105,14 +1186,15 @@ var PERFILES = {
       });
     });
     h += '</div>';
-    return tit('Cuadrante', 'Pista 1 · semana del 10 al 14') + caja(h) +
+    var ocup = Math.round((Object.keys(OCUPADO).length + Object.keys(ESTADO.reservas).length) / 25 * 100);
+    return tit('Cuadrante', 'Pista 1 · semana del 9 al 13') + caja(h) +
       caja('<span class="rot">Ocupación de la tarde</span>' +
-        barras([['Pista 1', 88, '88 %'], ['Pista 2', 74, '74 %'],
-                ['Baloncesto', 61, '61 %']]));
+        barras([['Pista 1', ocup, ocup + ' %'], ['Pista 2', 56, '56 %'],
+                ['Pistas 3, 4 y 5', 48, '48 %']]));
   };
 
   P.avisos = function () {
-    return tit('Avisos') + ESTADO.avisos.map(function (a) {
+    return tit('Avisos') + ESTADO.avisos[ESTADO.perfil].map(function (a) {
       return fila({ tit: a.t, meta: a.m, icono: 'campana',
         color: a.leido ? 'var(--scr-soft)' : '',
         der: a.leido ? '' : pill('nuevo', 'acc') });
@@ -1139,7 +1221,7 @@ var PERFILES = {
   }
 
   /* Alquiler suelto: las tarifas son las del apartado 4.8.2 de la memoria. */
-  var ALQ_DIAS = ['Jue 13', 'Vie 14', 'Sáb 15', 'Lun 17', 'Mar 18'];
+  var ALQ_DIAS = ['Vie 13', 'Sáb 14', 'Lun 16', 'Mar 17', 'Mié 18'];
   var ALQ_HORAS = ['9:00', '10:00', '11:00', '12:00', '13:00', '16:00', '17:00', '20:00', '21:00'];
   var ALQ_PISTAS = ['Pista 1', 'Pista 2', 'Pista 3', 'Pista 4', 'Pista 5'];
   function precioAlquiler() { return ESTADO.alq.graba ? 60 : 30; }
@@ -1166,12 +1248,12 @@ var PERFILES = {
             (q[clave] === v) + '">' + esc(v) + '</button>';
         }).join('') + '</div></div>';
     };
-    return tit('Alquilar una pista', '30 € la hora, o 60 € con grabación. De 9 a 14 y de 16 a 22.') +
-      caja(grupo('Día', 'dia', ALQ_DIAS) + grupo('Hora', 'hora', ALQ_HORAS) +
+    return tit('Alquilar una pista', '30 € la hora, o 60 € con grabación. El sábado, solo por la mañana.') +
+      caja(grupo('Día', 'dia', ALQ_DIAS) + grupo('Hora', 'hora', ALQ_HORAS.filter(function (h) { return q.dia !== 'Sáb 14' || parseInt(h, 10) < 14; })) +
         grupo('Pista', 'pista', ALQ_PISTAS) +
         '<button class="sw" type="button" data-alqgraba aria-pressed="' + q.graba + '">' +
         '<span class="lab"><b>Con grabación</b><span>Las dos cámaras de la pista y los clips '
-        + 'en la app esa misma tarde</span></span><span class="caja-sw"></span></button>', 'aire') +
+        + 'en la app al día siguiente</span></span><span class="caja-sw"></span></button>', 'aire') +
       '<div class="caja" id="alqResumen">' + resumenAlquiler() + '</div>' +
       '<button class="btn ancho" type="button" data-alqok>' + ic('ok') +
       'Confirmar la reserva</button>' +
@@ -1247,9 +1329,9 @@ var PERFILES = {
     return tit('Etiquetar', g.sesion + ' · ' + g.equipo) +
       caja('<span class="rot">Grabación</span>' +
         '<p class="sub">' + esc(g.pista) + ' · ' + esc(g.dur) + ' · dos cámaras</p>' +
-        barras([['Revisado', 100, 'completo'], ['Acciones marcadas', 100, '6 de 6']])) +
+        barras([['Revisado', 100, 'completo'], ['Acciones marcadas', 100, '3 de 3']])) +
       caja('<span class="rot">Acciones marcadas</span>' +
-        ['Repliegue tras pérdida', 'Bloqueo directo por el centro', 'Transición tras rebote']
+        ['Repliegue tras pérdida', 'Bloqueo del pivote por el centro', 'Salida de 6 contra 5']
           .map(function (t, i) {
             return '<button class="sw" type="button" data-mk="' + i + '" aria-pressed="true">' +
               '<span class="lab"><b>' + esc(t) + '</b><span>min ' + (6 + i * 9) +
@@ -1281,9 +1363,10 @@ var PERFILES = {
     atras.hidden = pila.length < 2;
     montar(nueva);
 
-    if (!anima || SUAVE) {
-      if (vieja) vieja.remove();
-      if (anima) animarPiezas(nueva, true);
+    if (!anima || SUAVE || dir === 'mismo') {
+      if (vieja) { nueva.scrollTop = vieja.scrollTop; vieja.remove(); }
+      if (dir === 'mismo') nueva.querySelectorAll('[data-pct]').forEach(function (e) { e.style.width = e.getAttribute('data-pct') + '%'; });
+      else if (anima) animarPiezas(nueva, true);
       return;
     }
     var dx = dir === 'push' ? 1 : (dir === 'pop' ? -1 : 0);
@@ -1343,6 +1426,12 @@ var PERFILES = {
 
   /* --------------------------------------------------- reproductor de clip */
   function montar(hoja) {
+    requestAnimationFrame(function () {
+      hoja.querySelectorAll('[data-thumb]').forEach(function (c) {
+        var j = JUGADAS[c.getAttribute('data-thumb')];
+        dibujarJugada(c, j, j.marcas[1].t, { mini: true });
+      });
+    });
     var rep = hoja.querySelector('.reproductor');
     if (!rep) return;
     var jug = JUGADAS[rep.getAttribute('data-jugada')];
@@ -1408,6 +1497,13 @@ var PERFILES = {
   }
 
   /* -------------------------------------------------------------- perfiles */
+  function verPunto() {
+    puntoAviso.hidden = !ESTADO.avisos[ESTADO.perfil].some(function (a) { return !a.leido; });
+  }
+  function avisar(perfiles, t) {
+    perfiles.forEach(function (x) { ESTADO.avisos[x].unshift({ t: t, m: 'ahora', leido: false }); });
+    verPunto();
+  }
   function ponPerfil(id) {
     ESTADO.perfil = id;
     ESTADO.yo = (id === 'entrenador' || id === 'tpl' || id === 'club') ? 'mr' : 'mr';
@@ -1415,7 +1511,7 @@ var PERFILES = {
     hNom.textContent = p.nom;
     hSub.textContent = p.sub;
     avat.textContent = p.ini;
-    puntoAviso.hidden = !(id === 'jugador' || id === 'familia');
+    verPunto();
 
     tabs.innerHTML = p.tabs.map(function (t) {
       return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="false">' +
@@ -1458,9 +1554,9 @@ var PERFILES = {
     }
     if ((b = e.target.closest('#atras'))) { volver(); return; }
     if ((b = e.target.closest('#campana'))) {
-      ESTADO.avisos.forEach(function (a) { a.leido = true; });
-      puntoAviso.hidden = true;
-      abrir('avisos');
+      if (pila[pila.length - 1].id !== 'avisos') abrir('avisos');
+      ESTADO.avisos[ESTADO.perfil].forEach(function (a) { a.leido = true; });
+      verPunto();
       return;
     }
     if ((b = e.target.closest('.tabs button[data-tab]'))) {
@@ -1515,6 +1611,11 @@ var PERFILES = {
       var clave = grupo ? grupo.getAttribute('data-f') : '';
       if (clave.indexOf('alq-') === 0) {
         ESTADO.alq[clave.slice(4)] = b.getAttribute('data-op');
+        if (clave === 'alq-dia') {                       // el sábado solo hay mañana
+          if (ESTADO.alq.dia === 'Sáb 14' && parseInt(ESTADO.alq.hora, 10) >= 14) ESTADO.alq.hora = '10:00';
+          pintar('mismo');
+          return;
+        }
         document.getElementById('alqResumen').innerHTML = resumenAlquiler();
       }
       return;
@@ -1529,9 +1630,7 @@ var PERFILES = {
       var q = ESTADO.alq, usa = Math.min(ESTADO.saldo, precioAlquiler());
       ESTADO.alquileres.unshift({ dia: q.dia, hora: q.hora, pista: q.pista, graba: q.graba });
       ESTADO.saldo -= usa;
-      ESTADO.avisos.unshift({ t: 'Reserva confirmada: ' + q.pista + ', ' + q.dia + ' a las ' +
-        q.hora, m: 'ahora', leido: false });
-      puntoAviso.hidden = false;
+      avisar([ESTADO.perfil], 'Reserva confirmada: ' + q.pista + ', ' + q.dia + ' a las ' + q.hora);
       brindis('Pista reservada' + (usa ? ', con ' + usa + ' € de tu saldo.' : '.') +
         (ESTADO.perfil === 'jugador' ? ' Ya está en tu agenda.' : ''));
       volver();
@@ -1565,7 +1664,7 @@ var PERFILES = {
     if (!jugs.length) { brindis('Marca al menos un jugador.'); return; }
     ESTADO.clips.unshift({
       id: 'c' + (ESTADO.clips.length + 1) + '-' + Date.now(),
-      jugada: jugada, equipo: 'Cadete masculino', sesion: 'Lunes 10 · 18:00',
+      jugada: jugada, equipo: 'Cadete masculino', sesion: 'Martes 10 · 18:00',
       jugadores: jugs, accion: accion ? accion.getAttribute('data-op') : 'Defensa',
       etiquetas: [accion ? accion.getAttribute('data-op') : 'Defensa'],
       autor: 'Lucía Mena',
@@ -1583,7 +1682,12 @@ var PERFILES = {
     ESTADO.cola.forEach(function (x) { if (x.id === id) g = x; });
     if (!g) return;
     g.estado = 'publicado';
-    ['repliegue', 'bloqueo', 'transicion'].forEach(function (k, i) {
+    if (!g.cadete) {
+      brindis('Publicado. Ya lo ven los jugadores de ' + g.equipo.charAt(0).toLowerCase() + g.equipo.slice(1) + '.');
+      pila = [{ id: 'cola' }]; marcarTabs(); pintar('pop');
+      return;
+    }
+    ['repliegue', 'bloqueo', 'superioridad'].forEach(function (k, i) {
       ESTADO.clips.unshift({
         id: 'p' + Date.now() + i, jugada: k, equipo: g.equipo, sesion: g.sesion,
         jugadores: [EQUIPO[i].id], accion: 'Defensa', etiquetas: ['Sesión completa'],
@@ -1592,7 +1696,7 @@ var PERFILES = {
         publicado: true, nuevo: true
       });
     });
-    ESTADO.avisos.unshift({ t: 'Tres clips nuevos de ' + g.sesion, m: 'ahora', leido: false });
+    avisar(['jugador', 'familia', 'entrenador'], 'Clips nuevos: ' + g.sesion);
     brindis('Publicado. Tres clips nuevos en el perfil del jugador.');
     pila = [{ id: 'cola' }];
     marcarTabs();
@@ -1611,6 +1715,11 @@ var PERFILES = {
       String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     setTimeout(reloj, 20000);
   })();
+
+  var info = document.getElementById('info');
+  function verInfo(v) { lateral.classList.toggle('ver', v); info.setAttribute('aria-expanded', String(v)); }
+  info.addEventListener('click', function (e) { e.stopPropagation(); verInfo(!lateral.classList.contains('ver')); });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#lateral,#info')) verInfo(false); });
 
   ponPerfil('jugador');
   window.addEventListener('resize', marcarTabs);
