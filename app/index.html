@@ -228,7 +228,33 @@ button.fila:active{transform:scale(.985)}
 .heroe .cl{background:rgba(255,255,255,.14);color:#fff;padding:10px 14px;position:relative}
 .fila.conv{padding:8px 12px 8px 8px}
 .thumb{flex:0 0 auto;width:78px;height:46px;border-radius:9px;overflow:hidden;position:relative;background:#2b6ca3}
-.thumb canvas{display:block;width:100%;height:100%}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb i{position:absolute;left:4px;bottom:4px;padding:2px 5px;border-radius:5px;background:rgba(10,18,32,.8);color:#fff;font:600 8.5px/1.2 var(--f-mono);font-style:normal}
+/* gráficos del inicio */
+.graf{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.anillo{position:relative;width:96px;text-align:center}
+.anillo svg{display:block;width:96px;height:96px;transform:rotate(-90deg)}
+.anillo circle{fill:none;stroke-width:3.6}
+.anillo .fondo{stroke:var(--scr-2)}
+.anillo .arco{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:var(--v) 100;animation:arco .9s cubic-bezier(.2,.8,.2,1) both}
+.anillo b{position:absolute;left:0;right:0;top:36px;font:800 21px/1 var(--f-display)}
+.anillo span{display:block;margin-top:5px;font:400 10.5px/1.25 var(--f-body);color:var(--scr-soft)}
+.semanas{display:flex;align-items:flex-end;gap:7px;height:104px}
+.semanas div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.semanas b{font:600 10.5px/1 var(--f-mono)}
+.semanas i{width:100%;border-radius:5px 5px 2px 2px;background:var(--brand);transform-origin:bottom;animation:sube .7s cubic-bezier(.2,.8,.2,1) both}
+.semanas div:last-child i{background:var(--accent)}
+.semanas span{font:400 9.5px/1 var(--f-mono);color:var(--scr-soft)}
+.evol{display:block;width:100%;height:auto;overflow:visible}
+.evol .area{fill:var(--accent);opacity:.12}
+.evol .tr{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:100;animation:traza 1.1s ease both}
+.evol circle{fill:var(--scr);stroke:var(--accent);stroke-width:2}
+.evol text{font:400 9px var(--f-mono);fill:var(--scr-soft);text-anchor:middle}
+.evol .val{font-weight:600;fill:currentColor}
+@keyframes arco{from{stroke-dasharray:0 100}}
+@keyframes sube{from{transform:scaleY(0)}}
+@keyframes traza{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.anillo .arco,.semanas i,.evol .tr{animation:none}}
 .thumb svg{position:absolute;right:4px;bottom:4px;width:17px;height:17px;padding:4px;border-radius:50%;background:rgba(10,18,32,.8);fill:#fff}
 .calor{display:block;width:100%;height:auto;border-radius:10px}
 a.btn{text-decoration:none}
@@ -880,7 +906,7 @@ var PERFILES = {
       (o.ir ? ' data-ir="' + o.ir + '"' : '') +
       (o.arg ? ' data-arg="' + esc(o.arg) + '"' : '') +
       (o.acc ? ' data-acc="' + o.acc + '"' : '') + '>' +
-      (o.thumb ? '<span class="thumb"><canvas data-thumb="' + o.thumb + '"></canvas>' + ic('play') + '</span>' :
+      (o.thumb ? '<span class="thumb"><img src="../assets/clip-' + o.thumb + '.jpg" alt="" width="390" height="234" decoding="async">' + ic('play') + '</span>' :
       '<span class="mini"' + (o.color ? ' style="background:' + o.color + '"' : '') + '>' +
       (o.icono ? ic(o.icono) : esc(o.texto || '')) + '</span>') +
       '<span class="m"><b>' + esc(o.tit) + '</b><span>' + esc(o.meta) + '</span></span>' +
@@ -943,6 +969,28 @@ var PERFILES = {
   /* ------------------------------------------------------------ pantallas */
   var P = {};
 
+  function graficos(fam) {
+    var sem = [['19 oct', 1], ['26 oct', 2], ['2 nov', 3], ['9 nov', 3]];
+    var pts = [52, 58, 55, 66, 74];
+    var xy = pts.map(function (v, i) { return [14 + i * 63, 92 - v]; });
+    var tr = xy.map(function (q, i) { return (i ? 'L' : 'M') + q[0] + ' ' + q[1]; }).join('');
+    return caja('<span class="rot">' + (fam ? 'Su temporada' : 'Tu temporada') + '</span>' +
+        '<div class="graf"><div class="anillo" role="img" aria-label="Asistencia: 82 %">' +
+        '<svg viewBox="0 0 36 36"><circle class="fondo" cx="18" cy="18" r="15.915"/>' +
+        '<circle class="arco" cx="18" cy="18" r="15.915" style="--v:82"/></svg><b>82%</b><span>asistencia</span></div>' +
+        '<div><div class="semanas" role="img" aria-label="Clips por semana: 1, 2, 3 y 3">' +
+        sem.map(function (w, i) {
+          return '<div><b>' + w[1] + '</b><i style="height:' + (w[1] * 20) + 'px;animation-delay:' + (i * 80) + 'ms"></i><span>' + w[0] + '</span></div>';
+        }).join('') + '</div><p class="sub" style="margin-top:6px;font-size:10.5px;text-align:center">clips por semana</p></div></div>') +
+      caja('<span class="rot">Repliegue defensivo · últimas 5 sesiones</span>' +
+        '<svg class="evol" viewBox="0 0 280 96" role="img" aria-label="Progreso del repliegue: de 52 % a 74 %">' +
+        '<path class="area" d="' + tr + 'L266 84L14 84Z"/><path class="tr" pathLength="100" d="' + tr + '"/>' +
+        xy.map(function (q, i) {
+          return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.5"/><text class="val" x="' + q[0] + '" y="' + (q[1] - 8) + '">' + pts[i] + '%</text>' +
+            '<text x="' + q[0] + '" y="95">S' + (i + 7) + '</text>';
+        }).join('') + '</svg>');
+  }
+
   P.inicio = function () {
     var mios = ESTADO.clips.filter(function (c) {
       return c.jugadores.indexOf(ESTADO.yo) >= 0 && visible(c);
@@ -962,6 +1010,7 @@ var PERFILES = {
         '<span class="sub">' + (nuevos === 1 ? 'clip nuevo esperándote' : 'clips nuevos '
         + 'esperándote') + ' de la sesión del martes</span></div>' +
         '<button class="btn ancho" type="button" data-tab="clips">' + (fam ? 'Ver sus clips' : 'Ver mis clips') + '</button>') +
+      graficos(fam) +
       '<p class="rot" style="margin-top:4px">Lo último</p>' +
       mios.slice(0, 2).map(function (c) {
         return fila({ tit: JUGADAS[c.jugada].titulo, meta: c.sesion, thumb: c.jugada,
@@ -1354,7 +1403,9 @@ var PERFILES = {
     var ult = pila[pila.length - 1];
     var fn = P[ult.id];
     var html = fn ? fn(ult.arg) : vacio('lista', 'Pantalla en construcción', '');
-    var vieja = vista.querySelector('.hoja');
+    var previas = vista.querySelectorAll('.hoja');
+    var vieja = previas[previas.length - 1];
+    for (var i = 0; i < previas.length - 1; i++) previas[i].remove();
     var nueva = document.createElement('div');
     nueva.className = 'hoja';
     nueva.innerHTML = html;
@@ -1370,11 +1421,15 @@ var PERFILES = {
       return;
     }
     var dx = dir === 'push' ? 1 : (dir === 'pop' ? -1 : 0);
-    gsap.fromTo(nueva, { xPercent: dx * 100, opacity: dx ? 1 : 0, y: dx ? 0 : 14 },
-      { xPercent: 0, opacity: 1, y: 0, duration: dx ? 0.34 : 0.3, ease: 'power3.out' });
+    var lado = dir === 'tabD' ? 1 : (dir === 'tabI' ? -1 : 0);
+    var perfil = dir === 'perfil';
+    gsap.fromTo(nueva, { xPercent: dx ? dx * 100 : lado * 22, opacity: dx ? 1 : 0, y: dx || lado ? 0 : 14,
+      scale: perfil ? 0.95 : 1 },
+      { xPercent: 0, opacity: 1, y: 0, scale: 1, duration: perfil ? 0.45 : 0.34, ease: 'power3.out',
+        delay: perfil ? 0.12 : 0 });
     if (vieja) {
-      gsap.to(vieja, { xPercent: -dx * 40, opacity: 0, duration: 0.26, ease: 'power2.in',
-        onComplete: function () { vieja.remove(); } });
+      gsap.to(vieja, { xPercent: dx ? -dx * 40 : -lado * 16, opacity: 0, scale: perfil ? 1.03 : 1,
+        duration: 0.22, ease: 'power2.in', onComplete: function () { vieja.remove(); } });
     }
     animarPiezas(nueva);
   }
@@ -1399,10 +1454,12 @@ var PERFILES = {
     });
   }
 
-  function irTab(id) {
+  function irTab(id, dir) {
+    var orden = PERFILES[ESTADO.perfil].tabs.map(function (t) { return t[0]; });
+    var de = orden.indexOf(tabActual()), a = orden.indexOf(id);
     pila = [{ id: id }];
     marcarTabs();
-    pintar('tab');
+    pintar(dir || (de < 0 || de === a ? 'tab' : (a > de ? 'tabD' : 'tabI')));
   }
   function abrir(id, arg) { pila.push({ id: id, arg: arg }); pintar('push'); }
   function volver() { if (pila.length > 1) { pila.pop(); pintar('pop'); } }
@@ -1426,12 +1483,6 @@ var PERFILES = {
 
   /* --------------------------------------------------- reproductor de clip */
   function montar(hoja) {
-    requestAnimationFrame(function () {
-      hoja.querySelectorAll('[data-thumb]').forEach(function (c) {
-        var j = JUGADAS[c.getAttribute('data-thumb')];
-        dibujarJugada(c, j, j.marcas[1].t, { mini: true });
-      });
-    });
     var rep = hoja.querySelector('.reproductor');
     if (!rep) return;
     var jug = JUGADAS[rep.getAttribute('data-jugada')];
@@ -1533,7 +1584,12 @@ var PERFILES = {
       gsap.from(lateral.children, { opacity: 0, y: 12, duration: 0.4, stagger: 0.05,
         ease: 'power3.out' });
     }
-    irTab(p.tabs[0][0]);
+    if (anima && !SUAVE && pila.length) {
+      gsap.fromTo([avat, hNom, hSub], { opacity: 0, x: -10 },
+        { opacity: 1, x: 0, duration: 0.35, stagger: 0.05, ease: 'power2.out' });
+    }
+    pila = [];
+    irTab(p.tabs[0][0], 'perfil');
   }
 
   var PISTA_PERFIL = {
